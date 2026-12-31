@@ -376,6 +376,20 @@ export const FLOOR1_MAIN = {
     { id: 'f1_band_north', kind: 'boxTrim', label: 'North Side Rim Joist Belly Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
       x1: 26.13, x2: 26.25, y1: Y1, y2: Y_TOP, z1: -0.06, z2: 36.56 },
 
+    // --- EXTERIOR BASEMENT↔MAIN PERIMETER BAND (Charcoal rim-joist band: front, rear & BOTH SIDES) ---
+    { id: 'f1_baseband_nw', kind: 'boxTrim', label: 'NW Basement-Main Base Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
+      x1: 13.45, x2: 26.22, y1: Y_BSMT_CLG, y2: Y0, z1: -0.06, z2: 0.04 },
+    { id: 'f1_baseband_sw', kind: 'boxTrim', label: 'SW Basement-Main Base Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
+      x1: -0.06, x2: 13.55, y1: Y_BSMT_CLG, y2: Y0, z1: 1.94, z2: 2.04 },
+    { id: 'f1_baseband_se', kind: 'boxTrim', label: 'SE Basement-Main Base Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
+      x1: -0.06, x2: 8.70, y1: Y_BSMT_CLG, y2: Y0, z1: 34.38, z2: 34.48 },
+    { id: 'f1_baseband_ne', kind: 'boxTrim', label: 'NE Basement-Main Base Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
+      x1: 7.82, x2: 26.22, y1: Y_BSMT_CLG, y2: Y0, z1: 36.46, z2: 36.56 },
+    { id: 'f1_baseband_south', kind: 'boxTrim', label: 'South Side Basement-Main Base Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
+      x1: -0.08, x2: 0.04, y1: Y_BSMT_CLG, y2: Y0, z1: 1.94, z2: 34.48 },
+    { id: 'f1_baseband_north', kind: 'boxTrim', label: 'North Side Basement-Main Base Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
+      x1: 26.13, x2: 26.25, y1: Y_BSMT_CLG, y2: Y0, z1: -0.06, z2: 36.56 },
+
     // --- SW REAR DECK 42" (3.50') HIGH SHAKE PONY WALLS (replaces picket fences per user request) ---
     { id: 'f1_pony_s_side', kind: 'boxTrim', label: 'Rear Deck South Pony Wall (42")', unit: 'Main', material: 'exteriorHardie',
       x1: 0.00, x2: 0.45, y1: DECK_Y, y2: DECK_Y + 3.50, z1: -4.50, z2: 2.00 },

@@ -2,6 +2,12 @@
 
 All notable changes to `e-bernoulli/4365PA` are documented here.
 
+## v1.2 — 2026-12-31
+Header badge alignment, Main House lower perimeter rim band, and vertical elevation PDF audit overlays:
+- **Header Version Badge:** Updated `<span class="stage-pill">` in `index.html` and `PROJECT.stage`/`PROJECT.version` in `src/data/project.js` to `v1.2`.
+- **Main House Basement↔1st Floor Dark Band:** Added continuous dark charcoal perimeter rim-joist trim (`f1_baseband_*`, `Y_BSMT_CLG..Y0`, `0.06'` proud of outer cladding) around all 4 sides of the Main House in `src/data/floor1_main.js`.
+- **Vertical PDF Elevation Overlays (8 Sheets):** Extended `buildPdfOverlay` in `src/engine/builder.js` to support `orientation: 'vertical'`, `axis`, `planePos`, and optional `flipU` while reusing the existing ink-tint/opacity shader. Registered all 8 `008 WD` elevation overlays (`elevMainEast/West/North/South` and `elevLwhEast/West/North/South`) in `src/data/project.js`, added the 8 `Vertical Elevation Audits (008 WD)` buttons to `index.html`, and wired straight-on orthographic elevation audit mode (`audit_elev_*`) + clean restore in `src/main.js`.
+
 ## v1.1 — 2026-12-31
 Full 8-elevation PDF + as-built photo audit fixes for Main House and Laneway House:
 - **Main House Front Hip Roof & Rooftop Access:** Rebuilt the East front roof in `src/engine/roof.js` as a full-width `9:12` hipped roof rising to `ROOF PEAK` (`+30.55'`) that encloses the rooftop stair bulkhead (eliminating the protruding boxy tower), added the South slope `2'×4'` skylight, sloped South fireplace bump-out cap, 5 front eave brackets, 3 bay brackets, and lowered the rooftop glass guard behind the ridge.

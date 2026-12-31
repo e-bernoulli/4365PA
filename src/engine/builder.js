@@ -1468,7 +1468,7 @@ export function buildBuiltIns(items, mats) {
 // 8. PIXEL-REGISTERED PDF VALIDATION OVERLAY SHADER
 // =============================================================================
 export function buildPdfOverlay(regConfig) {
-  const isVertical = !!regConfig.planeAxis;
+  const isVertical = !!regConfig.planeAxis || regConfig.orientation === 'vertical';
   // Lightweight 1x1 white placeholder until sheet is toggled visible (instant page load + file:// safe!)
   const placeholder = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
   placeholder.needsUpdate = true;
@@ -1500,23 +1500,32 @@ export function buildPdfOverlay(regConfig) {
 
   let geo, mesh;
   if (isVertical) {
-    const { uMin, uMax, yMin, yMax } = regConfig.bounds;
+    const uMin = regConfig.bounds?.uMin ?? regConfig.uMin;
+    const uMax = regConfig.bounds?.uMax ?? regConfig.uMax;
+    const yMin = regConfig.bounds?.yMin ?? regConfig.yMin;
+    const yMax = regConfig.bounds?.yMax ?? regConfig.yMax;
+    const offset = regConfig.defaultOffset ?? regConfig.planePos;
     geo = new THREE.PlaneGeometry(uMax - uMin, yMax - yMin);
+    if (regConfig.flipU) {
+      const uv = geo.attributes.uv;
+      for (let i = 0; i < uv.count; i++) uv.setX(i, 1.0 - uv.getX(i));
+      uv.needsUpdate = true;
+    }
     mesh = new THREE.Mesh(geo, mat);
     const uMid = (uMin + uMax) * 0.5;
     const yMid = (yMin + yMax) * 0.5;
     if (regConfig.facing === '+z') {
       mesh.rotation.y = 0;
-      mesh.position.set(uMid, yMid, regConfig.defaultOffset);
+      mesh.position.set(uMid, yMid, offset);
     } else if (regConfig.facing === '-z') {
       mesh.rotation.y = Math.PI;
-      mesh.position.set(uMid, yMid, regConfig.defaultOffset);
+      mesh.position.set(uMid, yMid, offset);
     } else if (regConfig.facing === '+x') {
       mesh.rotation.y = Math.PI / 2;
-      mesh.position.set(regConfig.defaultOffset, yMid, uMid);
+      mesh.position.set(offset, yMid, uMid);
     } else {
       mesh.rotation.y = -Math.PI / 2;
-      mesh.position.set(regConfig.defaultOffset, yMid, uMid);
+      mesh.position.set(offset, yMid, uMid);
     }
   } else {
     const { xMin, xMax, zMin, zMax } = regConfig.bounds;
@@ -1550,7 +1559,7 @@ export function buildPdfOverlay(regConfig) {
     mesh, uniforms, ensureLoaded, isVertical, regConfig,
     setOffset(val) {
       if (!isVertical) mesh.position.y = val;
-      else if (regConfig.planeAxis === 'xy') mesh.position.z = val;
+      else if (regConfig.planeAxis === 'xy' || regConfig.axis === 'Z') mesh.position.z = val;
       else mesh.position.x = val;
     },
     setTheme(theme) {
