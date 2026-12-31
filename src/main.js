@@ -117,15 +117,23 @@ class App {
 
     this.scene.add(this.buildingGroup);
 
-    // Build All 6 Pixel-Registered PDF Validation Overlays
+    // Build All 6 Plan + 8 Vertical Elevation Pixel-Registered PDF Validation Overlays
     const pr = PROJECT.pdfRegistration;
     this.overlays = {
-      a1Site:     buildPdfOverlay(pr.a1Site),
-      a2Basement: buildPdfOverlay(pr.a2Basement),
-      a2Main:     buildPdfOverlay(pr.a2Main),
-      a3Upper:    buildPdfOverlay(pr.a3Upper),
-      lwhMain:    buildPdfOverlay(pr.lwhMain),
-      lwhUpper:   buildPdfOverlay(pr.lwhUpper),
+      a1Site:        buildPdfOverlay(pr.a1Site),
+      a2Basement:    buildPdfOverlay(pr.a2Basement),
+      a2Main:        buildPdfOverlay(pr.a2Main),
+      a3Upper:       buildPdfOverlay(pr.a3Upper),
+      lwhMain:       buildPdfOverlay(pr.lwhMain),
+      lwhUpper:      buildPdfOverlay(pr.lwhUpper),
+      elevMainEast:  buildPdfOverlay(pr.elevMainEast),
+      elevMainWest:  buildPdfOverlay(pr.elevMainWest),
+      elevMainNorth: buildPdfOverlay(pr.elevMainNorth),
+      elevMainSouth: buildPdfOverlay(pr.elevMainSouth),
+      elevLwhEast:   buildPdfOverlay(pr.elevLwhEast),
+      elevLwhWest:   buildPdfOverlay(pr.elevLwhWest),
+      elevLwhNorth:  buildPdfOverlay(pr.elevLwhNorth),
+      elevLwhSouth:  buildPdfOverlay(pr.elevLwhSouth),
     };
     for (const ov of Object.values(this.overlays)) {
       ov.mesh.visible = false;
@@ -517,7 +525,7 @@ class App {
   }
 
   launchAuditMode(targetId, immediate = false) {
-    const cfg = {
+    const planCfg = {
       site:      { building: 'both', peel: 'main',     lwhMain: true,  lwhUpper: false, lwhRoof: false, ovKey: 'a1Site',     cutY: 10.0,  ovY: 10.1,  tx: 13.0, tz: 2.0,   r: 142 },
       basement:  { building: 'main', peel: 'basement', lwhMain: false, lwhUpper: false, lwhRoof: false, ovKey: 'a2Basement', cutY: -0.35, ovY: -0.25, tx: 13.0, tz: 14.5,  r: 62 },
       main:      { building: 'main', peel: 'main',     lwhMain: false, lwhUpper: false, lwhRoof: false, ovKey: 'a2Main',     cutY: 8.85,  ovY: 8.95,  tx: 13.0, tz: 16.5,  r: 62 },
@@ -525,6 +533,19 @@ class App {
       lwh_main:  { building: 'lwh',  peel: 'full',     lwhMain: true,  lwhUpper: false, lwhRoof: false, ovKey: 'lwhMain',    cutY: 4.30,  ovY: 4.40,  tx: 11.0, tz: -44.0, r: 42 },
       lwh_upper: { building: 'lwh',  peel: 'full',     lwhMain: true,  lwhUpper: true,  lwhRoof: false, ovKey: 'lwhUpper',   cutY: 13.30, ovY: 13.40, tx: 11.0, tz: -44.0, r: 42 },
     }[targetId];
+
+    const elevCfg = {
+      elev_main_east:  { building: 'main', ovKey: 'elevMainEast',  t: [12.48, 14.92, 18.25], r: 58, theta: 0 },
+      elev_main_west:  { building: 'main', ovKey: 'elevMainWest',  t: [13.11, 14.60, 18.25], r: 58, theta: Math.PI },
+      elev_main_north: { building: 'main', ovKey: 'elevMainNorth', t: [13.08, 15.31, 14.90], r: 60, theta: Math.PI / 2 },
+      elev_main_south: { building: 'main', ovKey: 'elevMainSouth', t: [13.08, 14.92, 17.36], r: 60, theta: -Math.PI / 2 },
+      elev_lwh_east:   { building: 'lwh',  ovKey: 'elevLwhEast',   t: [9.95,  8.65, -44.33], r: 42, theta: 0 },
+      elev_lwh_west:   { building: 'lwh',  ovKey: 'elevLwhWest',   t: [9.12,  9.20, -44.33], r: 42, theta: Math.PI },
+      elev_lwh_north:  { building: 'lwh',  ovKey: 'elevLwhNorth',  t: [10.00, 8.65, -43.36], r: 42, theta: Math.PI / 2 },
+      elev_lwh_south:  { building: 'lwh',  ovKey: 'elevLwhSouth',  t: [10.00, 9.20, -44.20], r: 42, theta: -Math.PI / 2 },
+    }[targetId];
+
+    const cfg = planCfg || elevCfg;
     if (!cfg) return;
 
     this.setGeoMode('ground');
@@ -534,15 +555,26 @@ class App {
     setChk('chk-grp-main', this.mainGroup.visible);
     setChk('chk-grp-lwh', this.lwhGroup.visible);
 
-    this.setFloorPeel(cfg.peel);
-    this.floors.lwh_main.root.visible = cfg.lwhMain;
-    this.floors.lwh_upper.root.visible = cfg.lwhUpper;
-    if (this.lwhRoofGroup) this.lwhRoofGroup.visible = cfg.lwhRoof;
-    setChk('chk-lvl-lwh-main', cfg.lwhMain);
-    setChk('chk-lvl-lwh-upper', cfg.lwhUpper);
-    setChk('chk-lvl-lwh-roof', cfg.lwhRoof);
+    if (elevCfg) {
+      this.setFloorPeel('full');
+      this.floors.lwh_main.root.visible = elevCfg.building === 'lwh';
+      this.floors.lwh_upper.root.visible = elevCfg.building === 'lwh';
+      if (this.lwhRoofGroup) this.lwhRoofGroup.visible = elevCfg.building === 'lwh';
+      setChk('chk-lvl-lwh-main', elevCfg.building === 'lwh');
+      setChk('chk-lvl-lwh-upper', elevCfg.building === 'lwh');
+      setChk('chk-lvl-lwh-roof', elevCfg.building === 'lwh');
+      this._applyCut(36.0);
+    } else {
+      this.setFloorPeel(planCfg.peel);
+      this.floors.lwh_main.root.visible = planCfg.lwhMain;
+      this.floors.lwh_upper.root.visible = planCfg.lwhUpper;
+      if (this.lwhRoofGroup) this.lwhRoofGroup.visible = planCfg.lwhRoof;
+      setChk('chk-lvl-lwh-main', planCfg.lwhMain);
+      setChk('chk-lvl-lwh-upper', planCfg.lwhUpper);
+      setChk('chk-lvl-lwh-roof', planCfg.lwhRoof);
+      this._applyCut(planCfg.cutY);
+    }
 
-    this._applyCut(cfg.cutY);
     this._setOnlyOverlay(cfg.ovKey);
 
     const activeOv = this.overlays[cfg.ovKey];
@@ -554,7 +586,13 @@ class App {
         });
       }
     });
-    activeOv.mesh.position.y = cfg.ovY;
+    if (elevCfg) {
+      activeOv.setOffset(activeOv.regConfig.defaultOffset ?? activeOv.regConfig.planePos);
+    } else {
+      activeOv.mesh.position.y = planCfg.ovY;
+    }
+    const opEl = document.getElementById('pdf-opacity');
+    if (opEl) activeOv.uniforms.uOpacity.value = parseFloat(opEl.value);
     activeOv.setTheme(document.getElementById('pdf-theme')?.value || 'magenta');
 
     for (const lvl of Object.values(this.floors)) lvl.labelsGroup.visible = false;
@@ -562,7 +600,20 @@ class App {
     this.site.oppositeGroup.visible = false;
     this.site.rearNeighborsGroup.visible = false;
     this.site.landscapeGroup.visible = false;
+    if (elevCfg) {
+      this.site.streetGroup.visible = false;
+      this.site.compassGroup.visible = false;
+      this.solarVizGroup.visible = false;
+      if (this.refCar) this.refCar.visible = false;
+      ['chk-street', 'chk-compass', 'chk-car'].forEach(id => setChk(id, false));
+    }
     ['chk-labels', 'chk-neighbors', 'chk-opposite', 'chk-rear-neighbors', 'chk-trees'].forEach(id => setChk(id, false));
+
+    if (elevCfg) {
+      if (immediate) this.camCtrl.setImmediate(elevCfg.t, elevCfg.r, Math.PI / 2, elevCfg.theta, true);
+      else this.camCtrl.flyTo(elevCfg.t, elevCfg.r, Math.PI / 2, elevCfg.theta, true);
+      return;
+    }
 
     const fl = this.floors[targetId];
     if (fl) {
@@ -573,8 +624,8 @@ class App {
       });
     }
 
-    if (immediate) this.camCtrl.setImmediate([cfg.tx, cfg.cutY - 3, cfg.tz], cfg.r, 0.002, 0.0, true);
-    else this.camCtrl.flyTo([cfg.tx, cfg.cutY - 3, cfg.tz], cfg.r, 0.002, 0.0, true);
+    if (immediate) this.camCtrl.setImmediate([planCfg.tx, planCfg.cutY - 3, planCfg.tz], planCfg.r, 0.002, 0.0, true);
+    else this.camCtrl.flyTo([planCfg.tx, planCfg.cutY - 3, planCfg.tz], planCfg.r, 0.002, 0.0, true);
   }
 
   exitAuditMode() {
@@ -619,6 +670,8 @@ class App {
       this.launchAuditMode('lwh_main', true);
     } else if (view === 'audit_lwh1') {
       this.launchAuditMode('lwh_upper', true);
+    } else if (view.startsWith('audit_elev_')) {
+      this.launchAuditMode(view.replace(/^audit_/, ''), true);
     } else if (view === 'block3x3') {
       this.solar = { month: 6, day: 21, hour: 15.5, playing: false, speed: 1.8 };
       this._syncDateUI(); this._updateSolar();
