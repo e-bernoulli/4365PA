@@ -224,8 +224,8 @@ def check_dimensions(data: dict) -> tuple[list[tuple[str, float, float, float, b
     expect("Main 3080 front entry door height", front_door["height"], 8.00, 1.5)
     suite_door = find_item("basement", "doors", "door_bsmt_suite_entry")
     expect("Bsmt suite entry door height (6'-8\" fix)", suite_door["height"], 6.67, 1.5)
-    lwh_deck_door = find_item("lwh_upper", "doors", "DL-U1")
-    expect("LWH 6068SG upper deck door width", span_of(lwh_deck_door), 6.00, 1.5)
+    lwh_dormer_win = find_item("lwh_upper", "windows", "WL-U0")
+    expect("LWH 6040 West dormer slider width (IMG_08)", span_of(lwh_dormer_win), 6.00, 1.5)
 
     return results, errors
 

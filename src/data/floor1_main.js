@@ -235,12 +235,12 @@ export const FLOOR1_MAIN = {
       closedAngle: 0, swingDelta: Math.PI / 2,
       swingNote: 'Swings inward (-Z) into Foyer',
     },
-    // Rear 4×2976SG 4-Panel Bi-Fold / Eclipse Patio Door (11'-0" × 7'-6", IMG_63 / IMG_64)
+    // Rear 4×2976SG 4-Panel Accordion / Bi-Fold Patio Door (11'-0" × 7'-6", opens fully!)
     {
-      id: 'D1-PATIO', name: 'Family Rear Eclipse Patio Doors (4×2976SG)', callout: '4×2976SG', unit: 'Main',
-      type: 'slider', activeSide: 'right', slideDir: -1,
+      id: 'D1-PATIO', name: 'Family Rear 4-Panel Accordion Doors (4×2976SG)', callout: '4×2976SG', unit: 'Main',
+      type: 'bifold4',
       x1: 1.50, x2: 12.50, z: 2.40, sillY: Y0, height: 7.50,
-      swingNote: '11\'-0" × 7\'-6" 4-panel eclipse glazing opening onto SW composite deck',
+      swingNote: '11\'-0" × 7\'-6" 4-panel accordion bi-fold door opening fully onto SW composite deck',
     },
     // Powder Room Door (White 2-panel shaker)
     {
@@ -353,15 +353,8 @@ export const FLOOR1_MAIN = {
     },
   ],
 
-  // 6. RAILINGS (Matte black vertical aluminum pickets @ 4"-5" o.c.)
+  // 6. RAILINGS (Rear deck uses 42" shake pony walls; NW kitchen-window fence removed per user request)
   railings: [
-    // SW Rear Covered Porch guardrails (leaving center stair opening x=1.40..12.90 clear!)
-    { id: 'rail_rear_deck_s', kind: 'pickets', isDeck: true, pts: [[0.15, 1.95], [0.15, -4.35], [1.40, -4.35]], y: DECK_Y, height: 3.5 },
-    { id: 'rail_rear_deck_n', kind: 'pickets', isDeck: true, pts: [[14.18, 1.95], [14.18, -4.35], [12.90, -4.35]], y: DECK_Y, height: 3.5 },
-
-    // NW Rear Concrete Landing exposed edge safety guardrail
-    { id: 'rail_nw_landing', kind: 'pickets', isDeck: true, pts: [[14.33, -2.92], [25.92, -2.92], [25.92, -0.05]], y: DECK_Y, height: 3.5 },
-
     // Interior Stairwell Open Edge Guardrails ("42" HT. RAIL" on Sheet A2!)
     { id: 'rail_f1_stair_n', kind: 'pickets', pts: [[6.38, 21.17], [10.51, 21.17]], y: Y0, height: 3.5 },
     { id: 'rail_f1_stair_e', kind: 'pickets', pts: [[6.23, 28.62], [10.51, 28.62]], y: Y0, height: 3.2 },
@@ -369,7 +362,7 @@ export const FLOOR1_MAIN = {
 
   // 7. BUILT-INS, TRIM, COLUMNS, DUAL-TONE KITCHEN, FIREPLACE, POWDER & FOYER
   builtIns: [
-    // --- EXTERIOR BELLY BAND (Dark charcoal trim across rim joist on front/rear, IMG_03/IMG_06) ---
+    // --- EXTERIOR BELLY BAND (Full dark charcoal perimeter rim-joist band: front, rear & BOTH SIDES!) ---
     { id: 'f1_band_nw', kind: 'boxTrim', label: 'NW Rim Joist Belly Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
       x1: 13.45, x2: 26.22, y1: Y1, y2: Y_TOP, z1: -0.06, z2: 0.85 },
     { id: 'f1_band_sw', kind: 'boxTrim', label: 'SW Rim Joist Belly Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
@@ -378,6 +371,28 @@ export const FLOOR1_MAIN = {
       x1: -0.06, x2: 8.70, y1: Y1, y2: Y_TOP, z1: 33.58, z2: 34.48 },
     { id: 'f1_band_ne', kind: 'boxTrim', label: 'NE Rim Joist Belly Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
       x1: 7.82, x2: 26.22, y1: Y1, y2: Y_TOP, z1: 35.67, z2: 36.56 },
+    { id: 'f1_band_south', kind: 'boxTrim', label: 'South Side Rim Joist Belly Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
+      x1: -0.08, x2: 0.04, y1: Y1, y2: Y_TOP, z1: 1.94, z2: 34.48 },
+    { id: 'f1_band_north', kind: 'boxTrim', label: 'North Side Rim Joist Belly Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
+      x1: 26.13, x2: 26.25, y1: Y1, y2: Y_TOP, z1: -0.06, z2: 36.56 },
+
+    // --- SW REAR DECK 42" (3.50') HIGH SHAKE PONY WALLS (replaces picket fences per user request) ---
+    { id: 'f1_pony_s_side', kind: 'boxTrim', label: 'Rear Deck South Pony Wall (42")', unit: 'Main', material: 'exteriorHardie',
+      x1: 0.00, x2: 0.45, y1: DECK_Y, y2: DECK_Y + 3.50, z1: -4.50, z2: 2.00 },
+    { id: 'f1_pony_s_front', kind: 'boxTrim', label: 'Rear Deck South Return Pony Wall (42")', unit: 'Main', material: 'exteriorHardie',
+      x1: 0.00, x2: 1.40, y1: DECK_Y, y2: DECK_Y + 3.50, z1: -4.50, z2: -4.05 },
+    { id: 'f1_pony_s_cap1', kind: 'boxTrim', label: 'Rear Deck South Pony Cap', unit: 'Main', material: 'charcoalTrim',
+      x1: -0.06, x2: 0.51, y1: DECK_Y + 3.50, y2: DECK_Y + 3.64, z1: -4.56, z2: 2.00 },
+    { id: 'f1_pony_s_cap2', kind: 'boxTrim', label: 'Rear Deck South Return Pony Cap', unit: 'Main', material: 'charcoalTrim',
+      x1: -0.06, x2: 1.46, y1: DECK_Y + 3.50, y2: DECK_Y + 3.64, z1: -4.56, z2: -3.99 },
+    { id: 'f1_pony_n_side', kind: 'boxTrim', label: 'Rear Deck North Pony Wall (42")', unit: 'Main', material: 'exteriorHardie',
+      x1: 13.88, x2: 14.33, y1: DECK_Y, y2: DECK_Y + 3.50, z1: -4.50, z2: 2.00 },
+    { id: 'f1_pony_n_front', kind: 'boxTrim', label: 'Rear Deck North Return Pony Wall (42")', unit: 'Main', material: 'exteriorHardie',
+      x1: 12.90, x2: 14.33, y1: DECK_Y, y2: DECK_Y + 3.50, z1: -4.50, z2: -4.05 },
+    { id: 'f1_pony_n_cap1', kind: 'boxTrim', label: 'Rear Deck North Pony Cap', unit: 'Main', material: 'charcoalTrim',
+      x1: 13.82, x2: 14.39, y1: DECK_Y + 3.50, y2: DECK_Y + 3.64, z1: -4.56, z2: 2.00 },
+    { id: 'f1_pony_n_cap2', kind: 'boxTrim', label: 'Rear Deck North Return Pony Cap', unit: 'Main', material: 'charcoalTrim',
+      x1: 12.84, x2: 14.39, y1: DECK_Y + 3.50, y2: DECK_Y + 3.64, z1: -4.56, z2: -3.99 },
 
     // --- EXTERIOR CORNER TRIM PILASTERS (Charcoal vertical boards) ---
     { id: 'f1_pil_se', kind: 'boxTrim', label: 'SE Corner Trim Pilaster', unit: 'Main', material: 'charcoalTrim',

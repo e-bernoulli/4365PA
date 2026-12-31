@@ -146,6 +146,20 @@ export const LANEWAY_MAIN = {
       ],
     },
 
+    // --- Perimeter Dark Charcoal Belly Band wrapping ALL sides of LWH (Y1..YU) ---
+    { id: 'lwh_belly_w', name: 'LWH West Belly Band (Charcoal)', kind: 'charcoalTrim', unit: 'LWH',
+      axis: 'x', z1: -55.68, z2: -55.56, x1: -0.09, x2: 18.67, y1: Y1, y2: YU },
+    { id: 'lwh_belly_s', name: 'LWH South Belly Band (Charcoal)', kind: 'charcoalTrim', unit: 'LWH',
+      axis: 'z', x1: -0.09, x2: 0.03, z1: -55.68, z2: -32.98, y1: Y1, y2: YU },
+    { id: 'lwh_belly_nw', name: 'LWH North-West Belly Band (Charcoal)', kind: 'charcoalTrim', unit: 'LWH',
+      axis: 'z', x1: 18.55, x2: 18.67, z1: -55.68, z2: -38.91, y1: Y1, y2: YU },
+    { id: 'lwh_belly_nbump', name: 'LWH North Bump Return Belly Band (Charcoal)', kind: 'charcoalTrim', unit: 'LWH',
+      axis: 'x', z1: -39.01, z2: -38.89, x1: 18.55, x2: 20.09, y1: Y1, y2: YU },
+    { id: 'lwh_belly_ne', name: 'LWH North-East Belly Band (Charcoal)', kind: 'charcoalTrim', unit: 'LWH',
+      axis: 'z', x1: 19.97, x2: 20.09, z1: -39.01, z2: -32.98, y1: Y1, y2: YU },
+    { id: 'lwh_belly_e', name: 'LWH East Belly Band (Charcoal)', kind: 'charcoalTrim', unit: 'LWH',
+      axis: 'x', z1: -33.10, z2: -32.98, x1: -0.09, x2: 20.09, y1: Y1, y2: YU },
+
     // --- Interior Partitions (bsmtWall inferred palette) ---
     // Storage West wall (separates exterior Storage 6'-6"×4'-2" from Kitchen)
     {
@@ -333,10 +347,6 @@ export const LANEWAY_UPPER = {
     // East Gable Dormer Bay (6'-11" × 3'-5" over Ensuite tub alcove)
     { id: 'lwh_u_slab_edorm', label: 'LWH East Gable Dormer Slab (Ensuite)', unit: 'LWH', material: 'tileBath',
       x1: 8.35, x2: 15.15, z1: -39.58, z2: -33.08, yTop: YU, thickness: 1.00 },
-    // West Recessed Upper Deck (9'-1" × 3'-2", Z = -55.58..-52.42)
-    { id: 'lwh_u_deck_w', label: 'LWH Recessed West Upper Deck (9\'-1"×3\'-2")', unit: 'LWH',
-      material: 'deckComposite', isDeck: true,
-      x1: 0.81, x2: 9.90, z1: -55.58, z2: -52.42, yTop: YU - 0.12, thickness: 0.35 },
   ],
 
   // =========================================================================
@@ -375,13 +385,13 @@ export const LANEWAY_UPPER = {
     { id: 'lwh_u_ext_w_stair', name: 'LWH Upper West Stair Eave Wall', kind: 'exteriorHardie', unit: 'LWH',
       axis: 'x', z1: -55.58, z2: -54.77, x1: 9.90, x2: 17.73, y1: YU, y2: YU + 2.42 },
 
-    // --- West Shed Dormer (Bedroom + 6068SG Slider to Recessed Deck) ---
+    // --- West Shed Dormer (Bedroom w/ 2-panel horizontal slider window per IMG_08 photo override) ---
     {
       id: 'lwh_u_wdorm_front', name: 'LWH West Shed Dormer Front Wall', kind: 'exteriorHardie', unit: 'LWH',
       axis: 'x', z1: -53.15, z2: -52.42, x1: 0.81, x2: 9.90, y1: YU, y2: YU + 7.10,
       openings: [
-        // 6068SG slider opening to West recessed deck
-        { id: 'op_lwh_u_6068', a1: 2.33, a2: 8.33, y1: YU, y2: YU + 6.67 },
+        // 6040 2-panel horizontal slider window (photo override IMG_08 — no deck patio door!)
+        { id: 'op_lwh_u_6040', a1: 2.33, a2: 8.33, y1: YU + 2.50, y2: YU + 6.30 },
       ],
     },
     { id: 'lwh_u_deck_cheek_n', name: 'LWH Upper North Deck Cheek Wall', kind: 'exteriorHardie', unit: 'LWH',
@@ -420,17 +430,9 @@ export const LANEWAY_UPPER = {
   ],
 
   // =========================================================================
-  // 3. DOORS (West Deck Slider 6068SG + Ensuite 2068)
+  // 3. DOORS (Ensuite 2068; West dormer uses horizontal slider window per IMG_08)
   // =========================================================================
   doors: [
-    // West Shed Dormer Slider to Recessed Deck (6'-0" × 6'-8")
-    {
-      id: 'DL-U1', name: 'LWH Bedroom Deck Slider (6068SG)', unit: 'LWH', type: 'slider',
-      callout: '6068SG Sliding Glass Door (Gridless Charcoal Frame)',
-      x1: 2.33, x2: 8.33, z: -52.78, sillY: YU, height: 6.67,
-      slideDir: -1, activeSide: 'right',
-      swingNote: 'Right panel glides left (-X) onto 9\'-1" × 3\'-2" recessed West deck',
-    },
     // Ensuite Interior Door (2068)
     {
       id: 'DL-U2', name: 'LWH Ensuite Door (2068)', unit: 'LWH', type: 'interior',
@@ -445,6 +447,10 @@ export const LANEWAY_UPPER = {
   // 4. WINDOWS (ALL Gridless Charcoal Frames — grids: false)
   // =========================================================================
   windows: [
+    // West Shed Dormer 2-panel horizontal slider (photo override IMG_08)
+    { id: 'WL-U0', name: 'LWH West Dormer Slider Window', unit: 'LWH', model: '6040 (Gridless)',
+      wallSide: 'rear', axis: 'x', z: -52.78, x1: 2.33, x2: 8.33, sillY: YU + 2.50, height: 3.80,
+      panes: 2, casement: true, grids: false, tempered: true, note: '2-panel horizontal slider per IMG_08 (no recessed deck)' },
     // South Bedroom 3020SG
     { id: 'WL-U1', name: 'LWH Bedroom South Window', unit: 'LWH', model: '3020SG (Gridless)',
       wallSide: 'left', axis: 'z', x: 0.41, z1: -45.83, z2: -42.83, sillY: YU + 3.00, height: 2.00,
@@ -453,10 +459,10 @@ export const LANEWAY_UPPER = {
     { id: 'WL-U2', name: 'LWH Stair Upper North Window', unit: 'LWH', model: '2030SG (Gridless)',
       wallSide: 'right', axis: 'z', x: 18.15, z1: -45.35, z2: -43.35, sillY: YU + 3.00, height: 3.00,
       panes: 1, casement: true, grids: false, tempered: true, note: '2\'-0" × 3\'-0" North gable stair landing window (IMG_08)' },
-    // East Gable Dormer Ensuite 3020SG Frosted (IMG_07)
+    // East Gable Dormer Ensuite 3020SG Frosted (2-panel slider w/ center mullion, IMG_07)
     { id: 'WL-U3', name: 'LWH Ensuite Dormer Window (Frosted)', unit: 'LWH', model: '3020SG Frosted (Gridless)',
       wallSide: 'front', axis: 'x', z: -33.50, x1: 10.25, x2: 13.25, sillY: YU + 3.50, height: 2.00,
-      panes: 1, casement: true, grids: false, tempered: true, note: '3\'-0" × 2\'-0" frosted safety glass over tub (IMG_07)' },
+      panes: 2, casement: true, grids: false, tempered: true, note: '3\'-0" × 2\'-0" frosted 2-panel slider w/ center mullion (IMG_07)' },
   ],
 
   // =========================================================================
@@ -465,12 +471,9 @@ export const LANEWAY_UPPER = {
   stairs: [],
 
   // =========================================================================
-  // 6. RAILINGS (West Recessed Deck 42" Black Pickets + Stairwell Guard)
+  // 6. RAILINGS (Interior Stairwell Guard; exterior West deck railing removed per IMG_08)
   // =========================================================================
   railings: [
-    // Outer West edge of recessed deck (42" black aluminum pickets @ 4" o.c.)
-    { id: 'lwh_u_deck_rail', kind: 'pickets', isDeck: true,
-      pts: [[0.81, -55.48], [9.90, -55.48]], y: YU - 0.12, height: 3.50 },
     // Interior guardrail around upper stairwell opening
     { id: 'lwh_u_stair_rail', kind: 'pickets',
       pts: [[10.30, -46.65], [14.55, -46.65], [14.55, -51.60]], y: YU, height: 3.00 },
@@ -508,6 +511,5 @@ export const LANEWAY_UPPER = {
   rooms: [
     { id: 'lwh_bed', name: 'LWH Bedroom', unit: 'LWH', planDim: '9\'-6" × 10\'-11"', center: [5.4, -46.8], y: YU, ceilingClear: '7\'-0"–10\'-4"' },
     { id: 'lwh_ensuite', name: 'LWH Ensuite', unit: 'LWH', planDim: '5\'-3" × 7\'-7"', center: [11.8, -37.8], y: YU, ceilingClear: '7\'-0"–8\'-9"' },
-    { id: 'lwh_deck_w', name: 'LWH West Deck', unit: 'LWH', planDim: '9\'-1" × 3\'-2"', center: [5.4, -54.0], y: YU - 0.12, ceilingClear: 'Open / Dormer' },
   ],
 };

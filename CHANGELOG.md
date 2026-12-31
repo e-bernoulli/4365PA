@@ -2,6 +2,13 @@
 
 All notable changes to `e-bernoulli/4365PA` are documented here.
 
+## v1.1 — 2026-12-31
+Full 8-elevation PDF + as-built photo audit fixes for Main House and Laneway House:
+- **Main House Front Hip Roof & Rooftop Access:** Rebuilt the East front roof in `src/engine/roof.js` as a full-width `9:12` hipped roof rising to `ROOF PEAK` (`+30.55'`) that encloses the rooftop stair bulkhead (eliminating the protruding boxy tower), added the South slope `2'×4'` skylight, sloped South fireplace bump-out cap, 5 front eave brackets, 3 bay brackets, and lowered the rooftop glass guard behind the ridge.
+- **Dark Trim, Bay Window & Perimeter Belly Bands:** Changed all window inner frames/muntins (`windowTrim`) and the deeper Bed 3 front bay window (`u_bay_*`) to dark charcoal (`#43474c`), added missing dark perimeter belly bands on Main House North/South sides and all around the LWH (`Y1..YU`).
+- **Main House Rear Deck & Patio Door:** Removed the picket fence in front of the kitchen windows (`rail_nw_landing`), replaced the rear deck picket railings with 42" shake-clad pony walls w/ charcoal caps, kept frosted glass on the 2F rear balcony, and upgraded `D1-PATIO` (`4×2976SG`) to an animated 4-panel accordion bi-fold door (`bifold4`) that opens fully.
+- **Laneway House (Photo Overrides):** Aligned West elevation to `LWHExt_IMG_08.jpg` (removed recessed deck pocket & railing, restored continuous West roof slope/soffit/fascia, replaced `6068SG` patio door with a `6040` 2-panel horizontal slider `WL-U0`), un-occluded North/South upper gable windows by raising `makeXGableWall`, added stepped `3'-0"` East entry overhang canopy, and added center mullion to East dormer `3020SG`.
+
 ## v1.0 — 2026-12-30
 Initial public release of the interactive 3D architectural viewer for **4365 Prince Albert St, Vancouver, BC V5V 4J8**:
 - Modeled full **Main House** (Basement w/ 2BR legal suite, Main Floor, Upper Floor w/ front bay & rear balcony, recessed L-shaped Rooftop Deck w/ vaulted stair bulkhead & 2'×4' skylight) and **1½-storey Laneway House** (Main, Upper w/ West 3:12 shed dormer, East 8:12 gable dormer, West slope skylight & recessed deck).
