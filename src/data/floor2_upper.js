@@ -43,7 +43,7 @@ export const FLOOR2_UPPER = {
     { id: 'u_slab_ne_bump', label: 'Upper Floor NE Front Bump (16\'-5" × 1\'-8")', unit: 'Main', material: 'woodFloor',
       x1: 9.75, x2: 26.11, z1: 34.77, z2: 36.44, yTop: Y0, thickness: 1.16 },
     { id: 'u_slab_bed3_bay', label: 'Bed 3 Front Bay Cantilever Floor', unit: 'Main', material: 'woodFloor',
-      x1: 14.50, x2: 24.47, z1: 36.44, z2: 37.50, yTop: Y0, thickness: 1.16 },
+      x1: 14.50, x2: 24.47, z1: 36.44, z2: 38.00, yTop: Y0, thickness: 1.16 },
 
     // U-turn mid-landing inside Upper→Rooftop stairwell shaft (5R up, 10R remaining)
     { id: 'u_stair_roof_landing', label: 'Rooftop Stair Mid-Landing (Under 2×4 Skylight)', unit: 'Main', material: 'stairOak',
@@ -106,13 +106,13 @@ export const FLOOR2_UPPER = {
         { a1: 15.17, a2: 23.80, y1: Y0 + 2.0, y2: Y0 + 8.0 }, // 8'-7.5" bay window opening
       ] },
 
-    // Bed 3 Front Bay Window Box (projecting 1'-0" East past NE front wall to z=37.50)
-    { id: 'u_bay_south', name: 'Bed 3 Bay Window South Cheek', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'z', x1: 14.50, x2: 15.17, z1: 36.50, z2: 37.50, y1: Y0 + 0.0, y2: Y1_FRONT },
-    { id: 'u_bay_north', name: 'Bed 3 Bay Window North Cheek', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'z', x1: 23.80, x2: 24.47, z1: 36.50, z2: 37.50, y1: Y0 + 0.0, y2: Y1_FRONT },
-    { id: 'u_bay_east', name: 'Bed 3 Bay Window Front Wall (2× 3260)', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'x', z1: 36.83, z2: 37.50, x1: 14.50, x2: 24.47, y1: Y0 + 0.0, y2: Y1_FRONT,
+    // Bed 3 Front Bay Window Box (projecting 1'-6" East past NE front wall to z=38.00, dark charcoal per user request)
+    { id: 'u_bay_south', name: 'Bed 3 Bay Window South Cheek', unit: 'Main', kind: 'charcoalTrim',
+      axis: 'z', x1: 14.50, x2: 15.17, z1: 36.50, z2: 38.00, y1: Y0 + 0.0, y2: Y1_FRONT },
+    { id: 'u_bay_north', name: 'Bed 3 Bay Window North Cheek', unit: 'Main', kind: 'charcoalTrim',
+      axis: 'z', x1: 23.80, x2: 24.47, z1: 36.50, z2: 38.00, y1: Y0 + 0.0, y2: Y1_FRONT },
+    { id: 'u_bay_east', name: 'Bed 3 Bay Window Front Wall (2× 3260)', unit: 'Main', kind: 'charcoalTrim',
+      axis: 'x', z1: 37.33, z2: 38.00, x1: 14.50, x2: 24.47, y1: Y0 + 0.0, y2: Y1_FRONT,
       openings: [
         { a1: 16.13, a2: 19.30, y1: Y0 + 2.0, y2: Y0 + 8.0 }, // 3260 Left
         { a1: 19.67, a2: 22.84, y1: Y0 + 2.0, y2: Y0 + 8.0 }, // 3260 Right (4.5" mullion)
@@ -209,10 +209,10 @@ export const FLOOR2_UPPER = {
       axis: 'x', x1: 3.50, x2: 6.00, z: 34.42, sillY: Y0 + 3.0, height: 4.0, wallSide: 'front',
       panes: 1, grids: true, gridCols: 2, gridRows: 2, note: '2\'-6" × 4\'-0" frosted privacy glass (IMG_74)' },
     { id: 'u_win_bay_l', name: 'Bed 3 Bay Window (Left)', model: '3260', unit: 'Main',
-      axis: 'x', x1: 16.13, x2: 19.30, z: 37.16, sillY: Y0 + 2.0, height: 6.0, wallSide: 'front',
+      axis: 'x', x1: 16.13, x2: 19.30, z: 37.66, sillY: Y0 + 2.0, height: 6.0, wallSide: 'front',
       panes: 1, grids: true, gridCols: 2, gridRows: 3, note: '3\'-2" × 6\'-0" over 24" AFF bay window seat (IMG_72)' },
     { id: 'u_win_bay_r', name: 'Bed 3 Bay Window (Right)', model: '3260', unit: 'Main',
-      axis: 'x', x1: 19.67, x2: 22.84, z: 37.16, sillY: Y0 + 2.0, height: 6.0, wallSide: 'front',
+      axis: 'x', x1: 19.67, x2: 22.84, z: 37.66, sillY: Y0 + 2.0, height: 6.0, wallSide: 'front',
       panes: 1, grids: true, gridCols: 2, gridRows: 3, note: '3\'-2" × 6\'-0" over 24" AFF bay window seat (IMG_72)' },
   ],
 

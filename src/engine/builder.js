@@ -762,6 +762,7 @@ export function buildDoors(doorsData, mats, floorId) {
     };
     let ctrl;
     if (d.type === 'overhead') ctrl = buildOverheadGarageDoor(d, mats, meta);
+    else if (d.type === 'bifold4') ctrl = buildBifold4Door(d, mats, meta);
     else if (d.type === 'slider') ctrl = buildSlidingPatioDoor(d, mats, meta);
     else ctrl = buildSwingDoor(d, mats, meta);
 
@@ -875,6 +876,74 @@ function buildSlidingPatioDoor(d, mats, meta) {
     update(dt) {
       this.currentOpen += (this.targetOpen - this.currentOpen) * Math.min(1, dt * 6.5);
       activePanel.position.x = d.slideDir * maxSlide * this.currentOpen;
+    },
+  };
+}
+
+function buildBifold4Door(d, mats, meta) {
+  const group = new THREE.Group();
+  const w = d.x2 - d.x1, frameT = 0.22;
+  const innerW = w - frameT * 2;
+  const pw = innerW * 0.25;
+  const h0 = d.sillY + 0.14, h1 = d.sillY + d.height - frameT;
+  const parts = [
+    makeBox(d.x1, d.x1 + frameT, d.sillY, d.sillY + d.height, d.z - 0.24, d.z + 0.24, mats.windowFrame, mats.edgeDark),
+    makeBox(d.x2 - frameT, d.x2, d.sillY, d.sillY + d.height, d.z - 0.24, d.z + 0.24, mats.windowFrame, mats.edgeDark),
+    makeBox(d.x1, d.x2, d.sillY + d.height - frameT, d.sillY + d.height, d.z - 0.24, d.z + 0.24, mats.windowFrame, mats.edgeDark),
+    makeBox(d.x1, d.x2, d.sillY, d.sillY + 0.14, d.z - 0.27, d.z + 0.27, mats.windowFrame, mats.edgeDark),
+  ];
+  parts.forEach(m => { if (m) { m.userData = meta; group.add(m); } });
+
+  // Helper builds a single panel in local coordinates from x=0..len (when dir=+1) or x=-len..0 (when dir=-1)
+  const makeLeaf = (len, dir) => {
+    const lg = new THREE.Group();
+    const xA = dir > 0 ? 0 : -len;
+    const xB = dir > 0 ? len : 0;
+    const st = 0.18;
+    [
+      makeBox(xA, xA + st, h0, h1, -0.07, 0.07, mats.windowFrame, mats.edgeDark),
+      makeBox(xB - st, xB, h0, h1, -0.07, 0.07, mats.windowFrame, mats.edgeDark),
+      makeBox(xA + st, xB - st, h0, h0 + st, -0.07, 0.07, mats.windowFrame, mats.edgeDark),
+      makeBox(xA + st, xB - st, h1 - st, h1, -0.07, 0.07, mats.windowFrame, mats.edgeDark),
+      makeBox(xA + st, xB - st, h0 + st, h1 - st, -0.02, 0.02, mats.windowGlass, null, false),
+    ].forEach(p => { if (p) { p.userData = meta; lg.add(p); } });
+    return lg;
+  };
+
+  // Left folding pair (hinged at d.x1 + frameT, folds outward -Z toward deck)
+  const pL1 = new THREE.Group(); pL1.position.set(d.x1 + frameT, 0, d.z);
+  pL1.add(makeLeaf(pw, +1));
+  const pL2 = new THREE.Group(); pL2.position.set(pw, 0, 0);
+  pL2.add(makeLeaf(pw, +1));
+  pL1.add(pL2);
+
+  // Right folding pair (hinged at d.x2 - frameT, folds outward -Z toward deck)
+  const pR1 = new THREE.Group(); pR1.position.set(d.x2 - frameT, 0, d.z);
+  pR1.add(makeLeaf(pw, -1));
+  const pR2 = new THREE.Group(); pR2.position.set(-pw, 0, 0);
+  pR2.add(makeLeaf(pw, -1));
+  pR1.add(pR2);
+
+  // Center pull handles
+  const hL = makeBox(pw - 0.24, pw - 0.14, d.sillY + 2.8, d.sillY + 3.6, -0.14, 0.14, mats.blackHardware || mats.doorHardware, null, false);
+  const hR = makeBox(-(pw - 0.14), -(pw - 0.24), d.sillY + 2.8, d.sillY + 3.6, -0.14, 0.14, mats.blackHardware || mats.doorHardware, null, false);
+  if (hL) { hL.userData = meta; pL2.add(hL); }
+  if (hR) { hR.userData = meta; pR2.add(hR); }
+
+  group.add(pL1, pR1);
+  const maxFold = Math.PI * 0.48; // ~86° accordion stack to each side -> full clear opening!
+
+  return {
+    id: d.id, data: d, group, arcLine: null, targetOpen: 0, currentOpen: 0,
+    setTarget(v) { this.targetOpen = Math.max(0, Math.min(1, v)); },
+    toggle() { this.targetOpen = this.targetOpen > 0.5 ? 0 : 1; return this.targetOpen; },
+    update(dt) {
+      this.currentOpen += (this.targetOpen - this.currentOpen) * Math.min(1, dt * 6.5);
+      const a = maxFold * this.currentOpen;
+      pL1.rotation.y = a;
+      pL2.rotation.y = -2 * a;
+      pR1.rotation.y = -a;
+      pR2.rotation.y = 2 * a;
     },
   };
 }

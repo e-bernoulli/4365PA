@@ -230,41 +230,66 @@ function buildMainRoof(mats, L) {
   addPlaneTo(g, [xMin, yEave, zMax], [xMax, yEave, zMax], [bx2, yBreak, bz2], [bx1, yBreak, bz2], mats.roofShingle, mats.edgeDark, meta); // East
   addPlaneTo(g, [xMin, yEave, zMin], [xMin, yEave, zMax], [bx1, yBreak, bz2], [bx1, yBreak, bz1], mats.roofShingle, mats.edgeDark, meta); // South
 
-  // 2. Upper hip planes @ 9:12 pitch rising to parapet top Y=25.65'
-  addPlaneTo(g, [bx2, yBreak, bz1], [bx1, yBreak, bz1], [tx1, yTop, tz1], [tx2, yTop, tz1], mats.roofShingle, mats.edgeDark, meta); // West
-  addPlaneTo(g, [bx2, yBreak, bz2], [bx2, yBreak, bz1], [tx2, yTop, tz1], [tx2, yTop, tz2], mats.roofShingle, mats.edgeDark, meta); // North
-  addPlaneTo(g, [bx1, yBreak, bz2], [bx2, yBreak, bz2], [tx2, yTop, tz2], [tx1, yTop, tz2], mats.roofShingle, mats.edgeDark, meta); // East
-  addPlaneTo(g, [bx1, yBreak, bz1], [bx1, yBreak, bz2], [tx1, yTop, tz2], [tx1, yTop, tz1], mats.roofShingle, mats.edgeDark, meta); // South
+  // 2. Upper hip planes @ 9:12 pitch:
+  //    - West, North & South-rear wrap the recessed L-shaped rooftop deck up to parapet yTop=25.65'
+  //    - East (FRONT) rises full-width at 9:12 pitch all the way to ROOF PEAK = 30.55' (enclosing the stair bulkhead!)
+  const yPeak = L.roofPeak;                         // 30.55' EXACT!
+  const frontRise = yPeak - yBreak;                 // 6.025'
+  const frontRun = frontRise / (9 / 12);            // 8.033'
+  const zRidge = bz2 - frontRun;                    // 27.217'
+  const rx1 = bx1 + frontRun;                       // 9.283'
+  const rx2 = bx2 - frontRun;                       // 16.887'
+  const zDeckEdge = 24.92;                          // meets NE deck parapet / stair bulkhead back edge
 
-  // 3. Flat roof membrane caps strictly outside floor3_rooftop.js's open L-shaped deck & bulkhead
-  // Open deck: main x=2.75..23.42 z=4.80..20.80; NW leg x=13.50..23.42 z=2.70..4.80; NE leg x=12.50..23.42 z=20.80..25.00
-  // Bulkhead: x=0.83..12.50 z=20.80..28.83
+  // West, North-rear & South-rear low 9:12 parapet hip strips (up to yTop=25.65')
+  addPlaneTo(g, [bx2, yBreak, bz1], [bx1, yBreak, bz1], [tx1, yTop, tz1], [tx2, yTop, tz1], mats.roofShingle, mats.edgeDark, meta); // West
+  addPlaneTo(g, [bx2, yBreak, zDeckEdge], [bx2, yBreak, bz1], [tx2, yTop, tz1], [tx2, yTop, zDeckEdge], mats.roofShingle, mats.edgeDark, meta); // North rear
+  addPlaneTo(g, [bx1, yBreak, bz1], [bx1, yBreak, zDeckEdge], [tx1, yTop, zDeckEdge], [tx1, yTop, tz1], mats.roofShingle, mats.edgeDark, meta); // South rear
+
+  // FULL-WIDTH TALL EAST FRONT HIPPED ROOF (008 WD p03 Roof Plan & p04 East Elevation!)
+  // East front trapezoidal face (+Z, +Y normal)
+  addPlaneTo(g, [bx1, yBreak, bz2], [bx2, yBreak, bz2], [rx2, yPeak, zRidge], [rx1, yPeak, zRidge], mats.roofShingle, mats.edgeDark, meta);
+  // South hip slope (-X, +Y normal) — encloses stair bulkhead + carries 2×4 skylight
+  addPlaneTo(g, [bx1, yBreak, zDeckEdge], [bx1, yBreak, bz2], [rx1, yPeak, zRidge], [rx1, yPeak, zDeckEdge], mats.roofShingle, mats.edgeDark, meta);
+  // North hip slope (+X, +Y normal)
+  addPlaneTo(g, [bx2, yBreak, bz2], [bx2, yBreak, zDeckEdge], [rx2, yPeak, zDeckEdge], [rx2, yPeak, zRidge], mats.roofShingle, mats.edgeDark, meta);
+  // Deck-facing (West) rear slope behind ridge down to rooftop deck edge (y=25.65')
+  addPlaneTo(g, [rx2, yPeak, zRidge], [rx1, yPeak, zRidge], [tx1, yTop, zDeckEdge], [tx2, yTop, zDeckEdge], mats.roofShingle, mats.edgeDark, meta);
+  // West vertical gable closure triangles sealing sides of tall front hip above deck parapet
+  addTriTo(g, [bx1, yBreak, zDeckEdge], [rx1, yPeak, zDeckEdge], [tx1, yTop, zDeckEdge], mats.roofShingle, mats.edgeDark, meta);
+  addTriTo(g, [bx2, yBreak, zDeckEdge], [tx2, yTop, zDeckEdge], [rx2, yPeak, zDeckEdge], mats.roofShingle, mats.edgeDark, meta);
+  // Charcoal ridge cap along top peak
+  addBoxTo(g, rx1 - 0.10, rx2 + 0.10, yPeak - 0.04, yPeak + 0.10, zRidge - 0.18, zRidge + 0.18, mats.charcoalFascia, mats.edgeDark, meta);
+
+  // 3. Flat roof membrane caps strictly outside floor3_rooftop.js's open L-shaped deck & tucked behind front hip
   addBoxTo(g, tx1, 13.50, yTop - 0.30, yTop, tz1, 4.80, mats.roofMembrane, mats.edgeDark, meta);        // SW corner behind parapet
-  addBoxTo(g, tx1, 12.50, yTop - 0.30, yTop, 28.83, tz2, mats.roofMembrane, mats.edgeDark, meta);       // SE front cap east of bulkhead
-  addBoxTo(g, 12.50, tx2, yTop - 0.30, yTop, 25.00, tz2, mats.roofMembrane, mats.edgeDark, meta);       // NE front cap east of deck leg
 
   // 4. Stained honey cedar T&G soffits under ALL eaves + front upper bay bump-out soffit (IMG_03)
   const sofH = 0.14;
   const sofY = yEave - sofH;
-  // South, North, West, East outer overhang soffit bands
   addBoxTo(g, xMin, 0.00, sofY, yEave, zMin, zMax, mats.cedarSoffit, null, meta, false);          // South eave
   addBoxTo(g, 26.17, xMax, sofY, yEave, zMin, zMax, mats.cedarSoffit, null, meta, false);         // North eave
-  addBoxTo(g, 0.00, 26.17, sofY, yEave, zMin, 2.00, mats.cedarSoffit, null, meta, false);         // West rear eave (covers SW setback)
-  addBoxTo(g, 0.00, 26.17, sofY, yEave, 34.83, zMax, mats.cedarSoffit, null, meta, false);        // East front eave (covers SE setback)
-  // Front upper bay bump-out underside cedar soffit + charcoal skirt + pot-light discs (IMG_03)
-  const baySoffitMeta = { inspectType: 'roof', title: 'Upper Bay Bump-Out Cedar Soffit', detail: 'Honey stained T&G cedar w/ warm recessed pot lights (IMG_03)' };
-  addBoxTo(g, 14.42, 24.55, L.upperFloor - 0.20, L.upperFloor - 0.04, 36.45, 37.55, mats.cedarSoffit, mats.edgeDark, baySoffitMeta, true);
-  addBoxTo(g, 14.36, 24.61, L.upperFloor - 0.34, L.upperFloor - 0.18, 36.42, 37.60, mats.charcoalFascia, mats.edgeDark, baySoffitMeta, true);
+  addBoxTo(g, 0.00, 26.17, sofY, yEave, zMin, 2.00, mats.cedarSoffit, null, meta, false);         // West rear eave
+  addBoxTo(g, 0.00, 26.17, sofY, yEave, 34.83, zMax, mats.cedarSoffit, null, meta, false);        // East front eave
+  // Front upper bay bump-out underside cedar soffit + charcoal skirt + 3 brackets (IMG_03)
+  const baySoffitMeta = { inspectType: 'roof', title: 'Upper Bay Bump-Out Cedar Soffit', detail: 'Honey stained T&G cedar w/ warm recessed pot lights & 3 brackets (IMG_03)' };
+  addBoxTo(g, 14.42, 24.55, L.upperFloor - 0.20, L.upperFloor - 0.04, 36.45, 38.05, mats.cedarSoffit, mats.edgeDark, baySoffitMeta, true);
+  addBoxTo(g, 14.36, 24.61, L.upperFloor - 0.34, L.upperFloor - 0.18, 36.42, 38.10, mats.charcoalFascia, mats.edgeDark, baySoffitMeta, true);
+  for (const bkx of [15.40, 19.48, 23.56]) {
+    addBoxTo(g, bkx - 0.14, bkx + 0.14, L.upperFloor - 1.05, L.upperFloor - 0.20, 36.48, 36.74, mats.charcoalTrim, mats.edgeDark, baySoffitMeta);
+    const bDiag = makeBeamBetween([bkx, L.upperFloor - 0.95, 36.56], [bkx, L.upperFloor - 0.24, 37.88], 0.18, 0.20, mats.charcoalTrim, mats.edgeDark, baySoffitMeta);
+    if (bDiag) g.add(bDiag);
+  }
   // Subtle recessed warm pot-light glow discs along front eave & bay soffit
   const potPositions = [
     [5.25, sofY - 0.02, 36.85], [12.00, sofY - 0.02, 37.25], [22.80, sofY - 0.02, 37.25],
-    [17.00, L.upperFloor - 0.36, 37.05], [22.00, L.upperFloor - 0.36, 37.05],
+    [17.00, L.upperFloor - 0.36, 37.35], [22.00, L.upperFloor - 0.36, 37.35],
   ];
   for (const [lx, ly, lz] of potPositions) {
     addBoxTo(g, lx - 0.18, lx + 0.18, ly - 0.02, ly + 0.02, lz - 0.18, lz + 0.18, mats.lampGlow, null, meta, false);
   }
-  // Decorative charcoal kneebraces under front main eave (IMG_03)
-  for (const kx of [0.25, 9.25, 11.40, 25.85]) {
+  // Decorative charcoal kneebraces under front main eave (5 brackets matching IMG_03)
+  for (const kx of [0.25, 5.25, 10.60, 19.48, 25.85]) {
     const braceZ = kx < 10.0 ? 35.40 : 37.15;
     addBoxTo(g, kx - 0.12, kx + 0.12, sofY - 1.15, sofY, braceZ - 0.12, braceZ + 0.12, mats.charcoalTrim, mats.edgeDark, meta);
     const diag = makeBeamBetween([kx, sofY - 1.05, braceZ], [kx, sofY - 0.08, braceZ + 1.05], 0.20, 0.22, mats.charcoalTrim, mats.edgeDark, meta);
@@ -281,77 +306,39 @@ function buildMainRoof(mats, L) {
 
   // 6. Light grey side & rear downspouts ONLY (NO front downpipes per spec.md & IMG_03!)
   const dsMeta = { inspectType: 'roof', title: 'Side/Rear Metal Downspout', detail: 'Warm light-grey matching siding (no front downpipes)' };
-  addDownspout(g, 26.32, 0.08, -0.45, yEave - 0.20, +1, -1, mats, dsMeta);   // NW rear corner (IMG_06)
-  addDownspout(g, -0.16, 2.08, -0.45, yEave - 0.20, -1, -1, mats, dsMeta);   // SW rear corner
-  addDownspout(g, 26.32, 18.20, 0.35, yEave - 0.20, +1, 0, mats, dsMeta);    // North mid side
+  addDownspout(g, 26.32, 0.08, -0.45, yEave - 0.20, +1, -1, mats, dsMeta);
+  addDownspout(g, -0.16, 2.08, -0.45, yEave - 0.20, -1, -1, mats, dsMeta);
+  addDownspout(g, 26.32, 18.20, 0.35, yEave - 0.20, +1, 0, mats, dsMeta);
 
-  // 7. SW Rear Covered Porch Flat Fascia Cap & Cedar Soffit under 2nd-flr Balcony (IMG_06 — no sloped shingle skirt!)
+  // 7. SW Rear Covered Porch Flat Fascia Cap & Cedar Soffit under 2nd-flr Balcony (IMG_06)
   const porchMeta = {
     inspectType: 'roof',
     title: 'SW Rear Covered Porch Soffit & Fascia',
     detail: 'Clean dark charcoal fascia directly under 2nd-flr Master balcony deck; honey cedar T&G ceiling soffit (IMG_06 / IMG_09)',
   };
   const px1 = -0.10, px2 = 13.60, pz1 = -4.60, pz2 = 2.00;
-  const pSoffit = L.mainCeiling + 0.02; // 13.33' (sits flush beneath u_deck_rear bottom y=13.40)
+  const pSoffit = L.mainCeiling + 0.02;
   addBoxTo(g, px1, px2, pSoffit - 0.14, pSoffit, pz1, pz2, mats.cedarSoffit, mats.edgeDark, porchMeta, false);
   addBoxTo(g, px1 - 0.05, px2 + 0.05, pSoffit - 0.26, L.upperFloor - 0.17, pz1 - 0.06, pz1 + 0.12, mats.charcoalFascia, mats.edgeDark, porchMeta);
   addBoxTo(g, px1 - 0.05, px1 + 0.12, pSoffit - 0.26, L.upperFloor - 0.17, pz1 - 0.06, pz2, mats.charcoalFascia, mats.edgeDark, porchMeta);
   addBoxTo(g, px2 - 0.12, px2 + 0.05, pSoffit - 0.26, L.upperFloor - 0.17, pz1 - 0.06, pz2, mats.charcoalFascia, mats.edgeDark, porchMeta);
 
+  // 7b. South Fireplace Cantilever Bump-Out Sloped Shingled Cap (p04 South Elevation!)
+  const fpCapMeta = { inspectType: 'roof', title: 'South Fireplace Bump-Out Cap', detail: 'Sloped asphalt shingle cap flashing atop 1\'-9" fireplace cantilever' };
+  addPlaneTo(g, [-1.92, L.upperFloor - 0.10, 6.10], [-1.92, L.upperFloor - 0.10, 11.96], [0.05, L.upperFloor + 0.72, 11.96], [0.05, L.upperFloor + 0.72, 6.10], mats.roofShingle, mats.edgeDark, fpCapMeta);
+  addBoxTo(g, -1.96, -1.86, L.upperFloor - 0.28, L.upperFloor - 0.06, 6.08, 11.98, mats.charcoalFascia, mats.edgeDark, fpCapMeta);
+
   // 8. SE Front Curved/Arched Entry Canopy (IMG_03)
   buildFrontArchedCanopy(g, L, mats);
 
-  // 9. Vaulted Rooftop Stair Bulkhead Roof aligned onto floor3_rooftop.js (x=0.83..12.50, z=20.80..28.83)
-  // Peaks at Y = L.roofPeak (+30.55') along zRidge = 22.83' so the 3068SG door (z=21.33..24.33, yTop=30.35') clears cleanly.
-  const bkMeta = {
-    inspectType: 'roof',
-    title: 'Vaulted Rooftop Stair Bulkhead (+30.55\')',
-    detail: '008 WD max roof peak EL. 233.95\' (+30.55\' above avg grade) w/ 2\'×4\' skylight over stair',
-  };
-  const bkx1 = 0.83, bkx2 = 12.50;
-  const bkz1 = 20.80, bkz2 = 28.83;
-  const bkOh = 0.55;
-  const bkWallTop = L.rooftopDeck + 5.70; // 29.85' (matches Y_BH in floor3_rooftop.js)
-  const bkPeak = L.roofPeak;              // 30.55' EXACT!
-  const bkZR = 22.83;                     // centered directly over r_door_bulkhead (z=21.33..24.33)
-  const bkSlope = (bkPeak - bkWallTop) / (bkz2 - bkZR); // 0.70 / 6.00 = 0.11667 (~1.4:12 gentle vault)
-  const yAtZ = (z) => bkPeak - Math.abs(z - bkZR) * bkSlope;
-
-  const bzOh1 = bkz1 - bkOh, bzOh2 = bkz2 + bkOh;
-  const bxOh1 = bkx1 - bkOh, bxOh2 = bkx2 + bkOh;
-  const yWWall = yAtZ(bkz1), yEWall = yAtZ(bkz2);
-  const yWOh = yAtZ(bzOh1), yEOh = yAtZ(bzOh2);
-
-  // West & East pitched shingle roof planes (ridge running South-North along X at z=22.83')
-  addPlaneTo(g, [bxOh2, yWOh, bzOh1], [bxOh1, yWOh, bzOh1], [bxOh1, bkPeak, bkZR], [bxOh2, bkPeak, bkZR], mats.roofShingle, mats.edgeDark, bkMeta); // West slope
-  addPlaneTo(g, [bxOh1, yEOh, bzOh2], [bxOh2, yEOh, bzOh2], [bxOh2, bkPeak, bkZR], [bxOh1, bkPeak, bkZR], mats.roofShingle, mats.edgeDark, bkMeta); // East slope
-  // Honey cedar underside soffits on overhangs
-  addPlaneTo(g, [bxOh1, yWOh - 0.10, bzOh1], [bxOh2, yWOh - 0.10, bzOh1], [bxOh2, bkPeak - 0.10, bkZR], [bxOh1, bkPeak - 0.10, bkZR], mats.cedarSoffit, null, bkMeta);
-  addPlaneTo(g, [bxOh2, yEOh - 0.10, bzOh2], [bxOh1, yEOh - 0.10, bzOh2], [bxOh1, bkPeak - 0.10, bkZR], [bxOh2, bkPeak - 0.10, bkZR], mats.cedarSoffit, null, bkMeta);
-
-  // Sealed gable fill strips above Y_BH=29.85' on South (x=0.83), North (x=12.50, above door lintel), & West parapet strip
-  addPlaneTo(g, [bkx1, bkWallTop, bkz1], [bkx2, bkWallTop, bkz1], [bkx2, yWWall, bkz1], [bkx1, yWWall, bkz1], mats.hardieShake, mats.edgeDark, bkMeta);
-  addTriTo(g, [bkx1, bkWallTop, bkz1], [bkx1, bkPeak, bkZR], [bkx1, yWWall, bkz1], mats.hardieShake, mats.edgeDark, bkMeta);
-  addTriTo(g, [bkx1, bkWallTop, bkz2], [bkx1, yEWall, bkz2], [bkx1, bkPeak, bkZR], mats.hardieShake, mats.edgeDark, bkMeta);
-  addTriTo(g, [bkx2, bkWallTop, bkz1], [bkx2, yWWall, bkz1], [bkx2, bkPeak, bkZR], mats.hardieShake, mats.edgeDark, bkMeta);
-  addTriTo(g, [bkx2, bkWallTop, bkz2], [bkx2, bkPeak, bkZR], [bkx2, yEWall, bkz2], mats.hardieShake, mats.edgeDark, bkMeta);
-
-  // Charcoal ridge cap, side eaves fascia & gable bargeboards
-  addBoxTo(g, bxOh1 - 0.04, bxOh2 + 0.04, bkPeak - 0.04, bkPeak + 0.09, bkZR - 0.16, bkZR + 0.16, mats.charcoalFascia, mats.edgeDark, bkMeta);
-  addBoxTo(g, bxOh1 - 0.05, bxOh2 + 0.05, yWOh - 0.34, yWOh + 0.05, bzOh1 - 0.06, bzOh1 + 0.10, mats.charcoalFascia, mats.edgeDark, bkMeta);
-  addBoxTo(g, bxOh1 - 0.05, bxOh2 + 0.05, yEOh - 0.34, yEOh + 0.05, bzOh2 - 0.10, bzOh2 + 0.06, mats.charcoalFascia, mats.edgeDark, bkMeta);
-  for (const bxEnd of [bxOh1, bxOh2]) {
-    const bW = makeBeamBetween([bxEnd, yWOh, bzOh1], [bxEnd, bkPeak, bkZR], 0.16, 0.34, mats.charcoalFascia, mats.edgeDark, bkMeta);
-    const bE = makeBeamBetween([bxEnd, yEOh, bzOh2], [bxEnd, bkPeak, bkZR], 0.16, 0.34, mats.charcoalFascia, mats.edgeDark, bkMeta);
-    if (bW) g.add(bW);
-    if (bE) g.add(bE);
-  }
-
-  // Crisp framed 2'×4' skylight seated on bulkhead East slope over stair mid-landing (IMG_75)
-  const skyMeta = { inspectType: 'roof', title: 'Rooftop Stairwell Skylight (2\'×4\')', detail: 'Double-glazed framed skylight over upper stair mid-landing (IMG_75)' };
-  const zSkyBk = 25.40;
-  const skyTilt = Math.atan(bkSlope);
-  g.add(makeSkylightCurb(2.80, zSkyBk, yAtZ(zSkyBk) + 0.02, 2.00, 4.00, skyTilt, mats, skyMeta));
+  // 9. 2'×4' Skylight seated on the South Hip Slope of the Front Roof over the Stairwell (p04 South Elevation!)
+  const skyMeta = { inspectType: 'roof', title: 'Rooftop Stairwell Skylight (2\'×4\')', detail: 'Double-glazed framed skylight on South slope of tall front hip roof' };
+  const sSlopeAngleZ = Math.atan(9 / 12); // ~36.87 deg rising toward +X
+  const skyX = 4.60;
+  const skyY = yBreak + (skyX - bx1) * (9 / 12) + 0.08;
+  const skyGrp = makeSkylightCurb(skyX, 27.60, skyY, 2.00, 4.00, 0, mats, skyMeta);
+  skyGrp.rotation.z = sSlopeAngleZ;
+  g.add(skyGrp);
 
   return g;
 }
@@ -385,12 +372,8 @@ function buildLwhRoof(mats, L) {
   const yEave = yPlate - oh * pitch;       // 9.8917'
 
   // 1. Main 8.5:12 Gable Roof Slopes (ridge running North-South = along X!)
-  // West (Lane) slope (-Z normal) — cut cleanly around recessed upper deck pocket (x=0.81..9.90, z=-57.33..-52.42)
-  const dX1 = 0.81, dX2 = 9.90, dZBack = -52.42;
-  const yDeckBack = yPeak - (zRidge - dZBack) * pitch; // 13.37'
-  addPlaneTo(g, [dX1, yEave, zEaveW], [xMin, yEave, zEaveW], [xMin, yPeak, zRidge], [dX1, yPeak, zRidge], mats.roofShingle, mats.edgeDark, meta);          // South cheek strip
-  addPlaneTo(g, [xMaxMain, yEave, zEaveW], [dX2, yEave, zEaveW], [dX2, yPeak, zRidge], [xMaxMain, yPeak, zRidge], mats.roofShingle, mats.edgeDark, meta);  // North stair strip
-  addPlaneTo(g, [dX2, yDeckBack, dZBack], [dX1, yDeckBack, dZBack], [dX1, yPeak, zRidge], [dX2, yPeak, zRidge], mats.roofShingle, mats.edgeDark, meta);    // Behind shed dormer
+  // West (Lane) continuous full-width slope (photo override LWHExt_IMG_08.jpg — NO recessed deck cutout!)
+  addPlaneTo(g, [xMaxMain, yEave, zEaveW], [xMin, yEave, zEaveW], [xMin, yPeak, zRidge], [xMaxMain, yPeak, zRidge], mats.roofShingle, mats.edgeDark, meta);
   // East (Garden) slope (+Z normal)
   addPlaneTo(g, [xMin, yEave, zEaveE], [xMaxMain, yEave, zEaveE], [xMaxMain, yPeak, zRidge], [xMin, yPeak, zRidge], mats.roofShingle, mats.edgeDark, meta);
 
@@ -401,14 +384,22 @@ function buildLwhRoof(mats, L) {
   // East bump triangular gable end return (X: 19.6..20.0)
   addTriTo(g, [20.00, yPlate - 0.15, zE], [20.00, yPlate - 0.15, -38.92], [20.00, yPeak - (-38.92 - zRidge) * pitch, -38.92], mats.exteriorHardie, mats.edgeDark, meta);
 
-  // 2. Triangular exteriorHardie gable end walls closing South (X=0) & North (X=18.58)
-  g.add(makeXGableWall(0.00, 0.50, zW, zE, yPlate - 0.15, zRidge, yPeak, mats.exteriorHardie, mats.edgeDark, meta));
-  g.add(makeXGableWall(18.08, 18.58, zW, zE, yPlate - 0.15, zRidge, yPeak, mats.exteriorHardie, mats.edgeDark, meta));
+  // Stepped 3'-0" East entry overhang canopy over 5068SG garden entry door (p11 & LWHExt_IMG_07.jpg)
+  const entOhMeta = { inspectType: 'roof', title: 'LWH East Entry Canopy (3\'-0" O/H)', detail: 'Stepped overhang over yard entry door with cedar soffit & charcoal fascia' };
+  const eohY = yEave - 0.15;
+  addBoxTo(g, 1.00, 9.60, eohY - 0.12, eohY, zE, zE + 3.00, mats.lwhSoffit, null, entOhMeta, false);
+  addBoxTo(g, 0.94, 9.66, eohY, eohY + 0.34, zE, zE + 3.06, mats.roofShingle, mats.edgeDark, entOhMeta);
+  addBoxTo(g, 0.94, 9.66, eohY - 0.24, eohY + 0.36, zE + 2.94, zE + 3.08, mats.charcoalFascia, mats.edgeDark, entOhMeta);
 
-  // 3. Underside lwhSoffit along West/East eaves (split around West recessed deck!) & South/North rakes
+  // 2. Triangular exteriorHardie gable end peaks starting at YU+6.50 so North/South upper gable windows are NOT occluded!
+  const yGablePeakBase = L.lwhUpperFloor + 6.50; // 15.27' (above WL-U1 & WL-U2 window heads)
+  const dzGable = (yPeak - yGablePeakBase) / pitch;
+  g.add(makeXGableWall(0.00, 0.50, zRidge - dzGable, zRidge + dzGable, yGablePeakBase, zRidge, yPeak, mats.exteriorHardie, mats.edgeDark, meta));
+  g.add(makeXGableWall(18.08, 18.58, zRidge - dzGable, zRidge + dzGable, yGablePeakBase, zRidge, yPeak, mats.exteriorHardie, mats.edgeDark, meta));
+
+  // 3. Underside lwhSoffit along continuous West/East eaves & South/North rakes
   const sH = 0.12;
-  addBoxTo(g, xMin, dX1, yEave - sH, yEave, zEaveW, zW, mats.lwhSoffit, null, meta, false);
-  addBoxTo(g, dX2, xMaxMain, yEave - sH, yEave, zEaveW, zW, mats.lwhSoffit, null, meta, false);
+  addBoxTo(g, xMin, xMaxMain, yEave - sH, yEave, zEaveW, zW, mats.lwhSoffit, null, meta, false);
   addBoxTo(g, xMin, xMaxBump, yEave - sH, yEave, zE, zEaveE, mats.lwhSoffit, null, meta, false);
   // Sloped rake soffits along South (X=-1.75..0) and North (X=18.58..20.33)
   addPlaneTo(g, [xMin, yEave - sH, zEaveW], [0.00, yEave - sH, zEaveW], [0.00, yPeak - sH, zRidge], [xMin, yPeak - sH, zRidge], mats.lwhSoffit, null, meta);
@@ -416,10 +407,9 @@ function buildLwhRoof(mats, L) {
   addPlaneTo(g, [18.58, yEave - sH, zEaveW], [xMaxMain, yEave - sH, zEaveW], [xMaxMain, yPeak - sH, zRidge], [18.58, yPeak - sH, zRidge], mats.lwhSoffit, null, meta);
   addPlaneTo(g, [xMaxMain, yEave - sH, zEaveE], [18.58, yEave - sH, zEaveE], [18.58, yPeak - sH, zRidge], [xMaxMain, yPeak - sH, zRidge], mats.lwhSoffit, null, meta);
 
-  // 4. Charcoal fascias (split cleanly around West recessed deck pocket), bargeboards, ridge cap & downspouts (IMG_08)
+  // 4. Continuous charcoal fascias, bargeboards, ridge cap & downspouts (IMG_08)
   const fh = 0.72;
-  addBoxTo(g, xMin - 0.06, dX1, yEave - fh, yEave + 0.06, zEaveW - 0.08, zEaveW + 0.12, mats.charcoalFascia, mats.edgeDark, meta);
-  addBoxTo(g, dX2, xMaxMain + 0.06, yEave - fh, yEave + 0.06, zEaveW - 0.08, zEaveW + 0.12, mats.charcoalFascia, mats.edgeDark, meta);
+  addBoxTo(g, xMin - 0.06, xMaxMain + 0.06, yEave - fh, yEave + 0.06, zEaveW - 0.08, zEaveW + 0.12, mats.charcoalFascia, mats.edgeDark, meta);
   addBoxTo(g, xMin - 0.06, xMaxBump + 0.06, yEave - fh, yEave + 0.06, zEaveE - 0.12, zEaveE + 0.08, mats.charcoalFascia, mats.edgeDark, meta);
   addBoxTo(g, xMin - 0.06, xMaxMain + 0.06, yPeak - 0.06, yPeak + 0.10, zRidge - 0.18, zRidge + 0.18, mats.charcoalFascia, mats.edgeDark, meta);
   const bargeEdges = [
@@ -438,18 +428,17 @@ function buildLwhRoof(mats, L) {
   addDownspout(g, 18.46, zW - 0.14, -0.70, yEave - 0.15, 0, -1, mats, meta);
   addDownspout(g, 19.95, zE + 0.14, -0.50, yEave - 0.15, 0, +1, mats, meta);
 
-  // 5. West (Lane) 3:12 Shed Dormer aligned to laneway.js (x=0.81..10.65, front z=-52.42 recessed behind West deck, IMG_08)
-  const sdMeta = { inspectType: 'roof', title: 'LWH West Shed Dormer (3:12)', detail: 'Aligned to West dormer walls over 6068SG deck slider, 1\'-0" overhang (IMG_08)' };
+  // 5. West (Lane) 3:12 Shed Dormer aligned to laneway.js (x=0.81..10.65, front z=-52.42 rising cleanly from continuous roof slope, IMG_08)
+  const sdMeta = { inspectType: 'roof', title: 'LWH West Shed Dormer (3:12)', detail: 'Aligned over 2-panel horizontal slider window (photo override IMG_08), 1\'-0" overhang' };
   const sdX1 = 0.81;
   const sdX2 = 10.65;
   const sdOh = 1.00;
-  const sdZFront = -52.42;        // matches lwh_u_wdorm_front outer face
-  const sdZOh = sdZFront - sdOh;  // -53.42
-  const sdYFront = 15.87;         // matches lwh_u_wdorm_front y2 = 8.77 + 7.10
-  const sdPitch = 3 / 12;         // 0.25
+  const sdZFront = -52.42;
+  const sdZOh = sdZFront - sdOh;
+  const sdYFront = 15.87;
+  const sdPitch = 3 / 12;
   const sdYO = sdYFront - sdOh * sdPitch;
-  // Intersect 3:12 shed slope with 8.5:12 main slope
-  const sdYMainAtFront = yPlate + (sdZFront - zW) * pitch; // 13.37'
+  const sdYMainAtFront = yPlate + (sdZFront - zW) * pitch;
   const sdDz = (sdYFront - sdYMainAtFront) / (pitch - sdPitch);
   const sdZBack = Math.min(zRidge, sdZFront + sdDz);
   const sdYBack = sdYFront + (sdZBack - sdZFront) * sdPitch;

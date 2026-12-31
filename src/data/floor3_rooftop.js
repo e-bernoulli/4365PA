@@ -48,20 +48,17 @@ export const FLOOR3_ROOFTOP = {
     { id: 'r_par_ne', name: 'Rooftop Parapet (NE Front)', unit: 'Main', kind: 'exteriorHardie',
       axis: 'x', z1: 25.00, z2: 25.50, x1: 12.50, x2: 23.42, y1: Y0 - 0.35, y2: Y_PAR },
 
-    // Vaulted Stair Bulkhead Enclosure wrapping stairwell landing opening (aligned w/ roof.js bulkhead roof)
+    // Stairwell access enclosure tucked cleanly INSIDE the full-width tall East front hipped roof (roof.js)
+    // West wall meets rooftop deck behind front hip ridge (z=24.92); outer S/E walls stay below roof slope.
     { id: 'r_bh_west', name: 'Stair Bulkhead West Wall', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'x', z1: 20.80, z2: 21.33, x1: 0.83, x2: 12.50, y1: Y0, y2: Y_BH },
-    { id: 'r_bh_south', name: 'Stair Bulkhead South Wall', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'z', x1: 0.83, x2: 1.33, z1: 21.33, z2: 28.33, y1: Y0, y2: Y_BH },
-    { id: 'r_bh_east', name: 'Stair Bulkhead East Wall', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'x', z1: 28.33, z2: 28.83, x1: 0.83, x2: 12.50, y1: Y0, y2: Y_BH },
+      axis: 'x', z1: 20.80, z2: 21.33, x1: 2.75, x2: 12.50, y1: Y0, y2: Y_PAR + 0.05 },
     { id: 'r_bh_north', name: 'Stair Bulkhead North Wall (Deck Entry)', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'z', x1: 12.00, x2: 12.50, z1: 21.33, z2: 24.45, y1: Y0, y2: Y0 + 6.18,
+      axis: 'z', x1: 12.00, x2: 12.50, z1: 21.33, z2: 24.45, y1: Y0, y2: Y_PAR + 0.05,
       openings: [
-        { a1: 21.33, a2: 24.33, y1: Y0, y2: Y0 + 6.12 }, // 3068SG door trimmed to clear vaulted roof slope
+        { a1: 21.33, a2: 24.33, y1: Y0, y2: Y_PAR + 0.05 },
       ] },
     { id: 'r_bh_north_east', name: 'Stair Bulkhead North Wall (East Return)', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'z', x1: 12.00, x2: 12.50, z1: 24.45, z2: 28.33, y1: Y0, y2: Y_BH },
+      axis: 'z', x1: 12.00, x2: 12.50, z1: 24.45, z2: 25.00, y1: Y0, y2: Y_PAR + 0.05 },
   ],
 
   // 3. BULKHEAD EXTERIOR DOOR (3068SG full-light door opening onto rooftop deck)
@@ -75,10 +72,10 @@ export const FLOOR3_ROOFTOP = {
   windows: [],
   stairs: [],
 
-  // 4. CLEAR/SMOKED FRAMELESS GLASS RAILING (2.5' above parapet cap = ~4.1' total guard, IMG_11–IMG_13!)
+  // 4. CLEAR/SMOKED FRAMELESS GLASS RAILING (2.0' above 1.62' shingled parapet = ~3.6' total guard; hidden behind tall East front hip roof)
   railings: [
     { id: 'r_rail_frameless', kind: 'glassGuard', glassMat: 'rooftopGlass', frameless: true,
-      isDeck: true, height: 2.5, y: Y_CAP,
+      isDeck: true, height: 2.0, y: Y_CAP,
       pts: [
         [12.50, 25.25], [23.67, 25.25], [23.67, 2.45],
         [13.25, 2.45], [13.25, 4.55], [2.50, 4.55], [2.50, 20.80],

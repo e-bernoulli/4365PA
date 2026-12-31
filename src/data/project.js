@@ -28,8 +28,8 @@ export const PROJECT = {
   architect: 'Design Work Group Ltd. — Michael Lu (008 WD, 2019-07-31)',
   surveyor: 'Amray Land Surveying Ltd.',
   builder: 'Anymark Holdings Ltd. (Marco Mrsik)',
-  stage: 'v1.0 · Main House + Legal Suite + 1.5-Storey Laneway House',
-  version: 'v1.0',
+  stage: 'v1.1 · Main House + Legal Suite + 1.5-Storey Laneway House',
+  version: 'v1.1',
   toleranceInches: 1.0,
 
   geo: {

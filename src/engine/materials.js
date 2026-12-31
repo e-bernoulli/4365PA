@@ -390,7 +390,7 @@ export function createMaterials() {
     doorHardware: new THREE.MeshStandardMaterial({ color: 0xa8a9ac, roughness: 0.28, metalness: 0.85 }), // Satin nickel levers
     blackHardware: new THREE.MeshStandardMaterial({ color: 0x1d1e20, roughness: 0.38, metalness: 0.78 }),
     windowFrame: new THREE.MeshStandardMaterial({ color: 0x43474c, roughness: 0.42, metalness: 0.15 }), // Charcoal exterior frame
-    windowTrim: new THREE.MeshStandardMaterial({ color: 0xf4f4f2, roughness: 0.55 }), // White interior frame/grids
+    windowTrim: new THREE.MeshStandardMaterial({ color: 0x43474c, roughness: 0.44, metalness: 0.12 }), // Dark charcoal inner frame/grids
     windowGlass: new THREE.MeshPhysicalMaterial({
       color: 0x76949f, transparent: true, opacity: 0.34, roughness: 0.06, metalness: 0.10, side: THREE.DoubleSide,
     }),
