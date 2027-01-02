@@ -28,8 +28,8 @@ export const PROJECT = {
   architect: 'Design Work Group Ltd. — Michael Lu (008 WD, 2019-07-31)',
   surveyor: 'Amray Land Surveying Ltd.',
   builder: 'Anymark Holdings Ltd. (Marco Mrsik)',
-  stage: 'v1.2 · Main House + Legal Suite + 1.5-Storey Laneway House',
-  version: 'v1.2',
+  stage: 'v1.3 · Main House + Legal Suite + 1.5-Storey Laneway House',
+  version: 'v1.3',
   toleranceInches: 1.0,
 
   geo: {
@@ -269,6 +269,13 @@ export const PROJECT = {
       sheet: 'Photos vs 008 WD / spec.md',
       title: 'As-Built Photo Overrides (Shake, Stairs, Glass Rails, LWH Windows)',
       resolution: '1) 100% embossed staggered HardieShingle shake (#abaab0) on ALL exterior walls of both buildings (no lap/stucco/stone). 2) Closed-riser pale white-oak stairs w/ black pickets (overrides spec.md floating stairs). 3) Rooftop deck uses clear/smoked frameless glass atop shake parapet (overrides 008 WD wood handrail); 2nd-flr Master balcony uses frosted privacy glass; rear deck & sunken stairs use black aluminum pickets. 4) Main windows dual-tone gridded; LWH windows charcoal gridless. 5) 008 WD ceilings (9\'/8\') supersede spec.md wishlist (10\'/9\').',
+    },
+    {
+      id: 'CONFLICT-04',
+      severity: 'conflict',
+      sheet: 'As-Built vs p02',
+      title: 'Main Front Entry Door: 42" (3\'-6") As-Built Override vs PDF 36"',
+      resolution: 'Modeled D1-ENTRY and op_f1_entry at 42" (3.50\') wide centered on X=4.88\' (a1=3.13\', a2=6.63\'), with exterior casing spanning 2.89\'..6.87\'.',
     },
     {
       id: 'NOTE-01',

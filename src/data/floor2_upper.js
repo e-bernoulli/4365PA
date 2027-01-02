@@ -16,6 +16,29 @@ const Y_ROOF = L.rooftopDeck;           // 24.15'
 const HDR = 7.0;                        // 7'-0" standard upper window/door header height
 const MID_LAND_Y = Y0 + (Y_ROOF - Y0) * (5 / 15); // 17.70' (5R up from Upper Floor)
 
+// Helper for crisp 6" exterior charcoal window/door trim casings proud of shake cladding
+function extCasingX(id, label, x1, x2, y1, y2, zFace, outSign, cw = 0.24, proud = 0.09) {
+  const zA = outSign > 0 ? zFace - 0.02 : zFace - proud;
+  const zB = outSign > 0 ? zFace + proud : zFace + 0.02;
+  return [
+    { id: `${id}_l`, kind: 'boxTrim', label, unit: 'Main', material: 'charcoalTrim', x1: x1 - cw, x2: x1, y1: y1 - cw, y2: y2 + cw, z1: zA, z2: zB },
+    { id: `${id}_r`, kind: 'boxTrim', label, unit: 'Main', material: 'charcoalTrim', x1: x2, x2: x2 + cw, y1: y1 - cw, y2: y2 + cw, z1: zA, z2: zB },
+    { id: `${id}_t`, kind: 'boxTrim', label, unit: 'Main', material: 'charcoalTrim', x1: x1, x2: x2, y1: y2, y2: y2 + cw, z1: zA, z2: zB },
+    { id: `${id}_b`, kind: 'boxTrim', label, unit: 'Main', material: 'charcoalTrim', x1: x1, x2: x2, y1: y1 - cw, y2: y1, z1: zA, z2: zB },
+  ];
+}
+
+function extCasingZ(id, label, z1, z2, y1, y2, xFace, outSign, cw = 0.24, proud = 0.09) {
+  const xA = outSign > 0 ? xFace - 0.02 : xFace - proud;
+  const xB = outSign > 0 ? xFace + proud : xFace + 0.02;
+  return [
+    { id: `${id}_l`, kind: 'boxTrim', label, unit: 'Main', material: 'charcoalTrim', x1: xA, x2: xB, y1: y1 - cw, y2: y2 + cw, z1: z1 - cw, z2: z1 },
+    { id: `${id}_r`, kind: 'boxTrim', label, unit: 'Main', material: 'charcoalTrim', x1: xA, x2: xB, y1: y1 - cw, y2: y2 + cw, z1: z2, z2: z2 + cw },
+    { id: `${id}_t`, kind: 'boxTrim', label, unit: 'Main', material: 'charcoalTrim', x1: xA, x2: xB, y1: y2, y2: y2 + cw, z1: z1, z2: z2 },
+    { id: `${id}_b`, kind: 'boxTrim', label, unit: 'Main', material: 'charcoalTrim', x1: xA, x2: xB, y1: y1 - cw, y2: y1, z1: z1, z2: z2 },
+  ];
+}
+
 export const FLOOR2_UPPER = {
   id: 'upper',
   name: 'Upper Floor (Sheet A3)',
@@ -43,7 +66,7 @@ export const FLOOR2_UPPER = {
     { id: 'u_slab_ne_bump', label: 'Upper Floor NE Front Bump (16\'-5" × 1\'-8")', unit: 'Main', material: 'woodFloor',
       x1: 9.75, x2: 26.11, z1: 34.77, z2: 36.44, yTop: Y0, thickness: 1.16 },
     { id: 'u_slab_bed3_bay', label: 'Bed 3 Front Bay Cantilever Floor', unit: 'Main', material: 'woodFloor',
-      x1: 14.50, x2: 24.47, z1: 36.44, z2: 38.00, yTop: Y0, thickness: 1.16 },
+      x1: 13.63, x2: 22.25, z1: 36.44, z2: 37.95, yTop: Y0, thickness: 0.16 },
 
     // U-turn mid-landing inside Upper→Rooftop stairwell shaft (5R up, 10R remaining)
     { id: 'u_stair_roof_landing', label: 'Rooftop Stair Mid-Landing (Under 2×4 Skylight)', unit: 'Main', material: 'stairOak',
@@ -89,7 +112,7 @@ export const FLOOR2_UPPER = {
       axis: 'z', x1: 0.00, x2: 0.83, z1: 2.00, z2: 28.83, y1: Y_MAIN_CLG, y2: Y1_REAR,
       openings: [
         { a1: 18.33, a2: 20.33, y1: Y0 + 3.5, y2: Y0 + HDR }, // 2036 Laundry
-        { a1: 22.67, a2: 26.67, y1: Y0 + 2.0, y2: Y0 + HDR }, // 4050SG Stairwell
+        { a1: 24.33, a2: 28.33, y1: Y0 + 2.0, y2: Y0 + HDR }, // 4050SG Stairwell
       ] },
     { id: 'u_ext_south_front', name: 'South HZ5 Wall (Front Bath)', unit: 'Main', kind: 'exteriorHardie',
       axis: 'z', x1: 0.00, x2: 0.83, z1: 28.83, z2: 34.83, y1: Y_MAIN_CLG, y2: Y1_FRONT },
@@ -103,19 +126,19 @@ export const FLOOR2_UPPER = {
     { id: 'u_ext_ne_front', name: 'NE Front Bump Wall (Bed 3)', unit: 'Main', kind: 'exteriorHardie',
       axis: 'x', z1: 35.67, z2: 36.50, x1: 9.75, x2: 26.17, y1: Y_MAIN_CLG, y2: Y1_FRONT,
       openings: [
-        { a1: 15.17, a2: 23.80, y1: Y0 + 2.0, y2: Y0 + 8.0 }, // 8'-7.5" bay window opening
+        { a1: 13.63, a2: 22.25, y1: Y0 + 2.0, y2: Y0 + 8.0 }, // 8'-7.5" bay window opening centered on 17.94'
       ] },
 
     // Bed 3 Front Bay Window Box (projecting 1'-6" East past NE front wall to z=38.00, dark charcoal per user request)
     { id: 'u_bay_south', name: 'Bed 3 Bay Window South Cheek', unit: 'Main', kind: 'charcoalTrim',
-      axis: 'z', x1: 14.50, x2: 15.17, z1: 36.50, z2: 38.00, y1: Y0 + 0.0, y2: Y1_FRONT },
+      axis: 'z', x1: 13.63, x2: 14.30, z1: 36.50, z2: 38.00, y1: Y0 + 0.0, y2: Y1_FRONT },
     { id: 'u_bay_north', name: 'Bed 3 Bay Window North Cheek', unit: 'Main', kind: 'charcoalTrim',
-      axis: 'z', x1: 23.80, x2: 24.47, z1: 36.50, z2: 38.00, y1: Y0 + 0.0, y2: Y1_FRONT },
+      axis: 'z', x1: 21.58, x2: 22.25, z1: 36.50, z2: 38.00, y1: Y0 + 0.0, y2: Y1_FRONT },
     { id: 'u_bay_east', name: 'Bed 3 Bay Window Front Wall (2× 3260)', unit: 'Main', kind: 'charcoalTrim',
-      axis: 'x', z1: 37.33, z2: 38.00, x1: 14.50, x2: 24.47, y1: Y0 + 0.0, y2: Y1_FRONT,
+      axis: 'x', z1: 37.33, z2: 38.00, x1: 13.63, x2: 22.25, y1: Y0 + 0.0, y2: Y1_FRONT,
       openings: [
-        { a1: 16.13, a2: 19.30, y1: Y0 + 2.0, y2: Y0 + 8.0 }, // 3260 Left
-        { a1: 19.67, a2: 22.84, y1: Y0 + 2.0, y2: Y0 + 8.0 }, // 3260 Right (4.5" mullion)
+        { a1: 14.59, a2: 17.76, y1: Y0 + 2.0, y2: Y0 + 8.0 }, // 3260 Left
+        { a1: 18.13, a2: 21.30, y1: Y0 + 2.0, y2: Y0 + 8.0 }, // 3260 Right (4.5" mullion)
       ] },
 
     // --- INTERIOR DRYWALL PARTITIONS ---
@@ -203,16 +226,16 @@ export const FLOOR2_UPPER = {
       axis: 'z', z1: 18.33, z2: 20.33, x: 0.42, sillY: Y0 + 3.5, height: 3.5, wallSide: 'left',
       panes: 1, grids: true, gridCols: 2, gridRows: 2, note: 'HZ5 FRR side wall, 2\'-0" × 3\'-6"' },
     { id: 'u_win_stair_s', name: 'Stairwell South Window', model: '4050SG', unit: 'Main',
-      axis: 'z', z1: 22.67, z2: 26.67, x: 0.42, sillY: Y0 + 2.0, height: 5.0, wallSide: 'left',
+      axis: 'z', z1: 24.33, z2: 28.33, x: 0.42, sillY: Y0 + 2.0, height: 5.0, wallSide: 'left',
       panes: 2, grids: true, gridCols: 2, gridRows: 2, tempered: false, note: 'Tempered safety glass illuminating mid-landing' },
     { id: 'u_win_bath_e', name: 'Front Bathroom East Window', model: '2640SG', unit: 'Main',
       axis: 'x', x1: 3.50, x2: 6.00, z: 34.42, sillY: Y0 + 3.0, height: 4.0, wallSide: 'front',
       panes: 1, grids: true, gridCols: 2, gridRows: 2, note: '2\'-6" × 4\'-0" frosted privacy glass (IMG_74)' },
     { id: 'u_win_bay_l', name: 'Bed 3 Bay Window (Left)', model: '3260', unit: 'Main',
-      axis: 'x', x1: 16.13, x2: 19.30, z: 37.66, sillY: Y0 + 2.0, height: 6.0, wallSide: 'front',
+      axis: 'x', x1: 14.59, x2: 17.76, z: 37.66, sillY: Y0 + 2.0, height: 6.0, wallSide: 'front',
       panes: 1, grids: true, gridCols: 2, gridRows: 3, note: '3\'-2" × 6\'-0" over 24" AFF bay window seat (IMG_72)' },
     { id: 'u_win_bay_r', name: 'Bed 3 Bay Window (Right)', model: '3260', unit: 'Main',
-      axis: 'x', x1: 19.67, x2: 22.84, z: 37.66, sillY: Y0 + 2.0, height: 6.0, wallSide: 'front',
+      axis: 'x', x1: 18.13, x2: 21.30, z: 37.66, sillY: Y0 + 2.0, height: 6.0, wallSide: 'front',
       panes: 1, grids: true, gridCols: 2, gridRows: 3, note: '3\'-2" × 6\'-0" over 24" AFF bay window seat (IMG_72)' },
   ],
 
@@ -308,7 +331,17 @@ export const FLOOR2_UPPER = {
 
     // Bed 3 Front Bay Window Seat @ 24" AFF (IMG_72)
     { id: 'u_bed3_winseat', label: 'Bed 3 Bay Window Seat (24" AFF)', unit: 'Main',
-      kind: 'windowSeat', x1: 15.17, x2: 23.80, z1: 35.15, z2: 36.83, y1: Y0, height: 2.0 },
+      kind: 'windowSeat', x1: 13.63, x2: 22.25, z1: 35.15, z2: 36.83, y1: Y0, height: 2.0 },
+
+    // --- EXTERIOR WINDOW CASINGS (6" proud charcoal trim matching floor1_main.js) ---
+    ...extCasingX('cas_u_ensuite_w', '5036SG Master Ensuite Window Casing', 18.67, 23.67, Y0 + 3.5, Y0 + HDR, 0.00, -1),
+    ...extCasingZ('cas_u_bed2_n1', '2036 Bed 2 West Window Casing', 15.50, 17.50, Y0 + 3.5, Y0 + HDR, 26.17, +1),
+    ...extCasingZ('cas_u_bed2_n2', '2036 Bed 2 East Window Casing', 22.50, 24.50, Y0 + 3.5, Y0 + HDR, 26.17, +1),
+    ...extCasingZ('cas_u_laundry_s', '2036 Laundry Window Casing', 18.33, 20.33, Y0 + 3.5, Y0 + HDR, 0.00, -1),
+    ...extCasingZ('cas_u_stair_s', '4050SG Stairwell Window Casing', 24.33, 28.33, Y0 + 2.0, Y0 + HDR, 0.00, -1),
+    ...extCasingX('cas_u_bath_e', '2640SG Front Bath Window Casing', 3.50, 6.00, Y0 + 3.0, Y0 + HDR, 34.83, +1),
+    ...extCasingX('cas_u_bay_l', '3260 Bay Left Window Casing', 14.59, 17.76, Y0 + 2.0, Y0 + 8.0, 38.00, +1),
+    ...extCasingX('cas_u_bay_r', '3260 Bay Right Window Casing', 18.13, 21.30, Y0 + 2.0, Y0 + 8.0, 38.00, +1),
   ],
 
   // 8. ROOM LABELS

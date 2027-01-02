@@ -28,6 +28,29 @@ const Y_SKIRT_TOP = Y0 + 0.45;  //  0.22' (~1.12' above grade / ~0.97' above apr
 const YU = L.lwhUpperFloor;     //  8.77' (EL. 212.17', 9'-0" F-F)
 const Y_WALL_BOT = Y0 - 0.50;   // -0.73' (meets foundation/apron cleanly)
 
+// Helper for crisp 6" exterior charcoal window/door trim casings proud of shake cladding
+function extCasingX(id, label, x1, x2, y1, y2, zFace, outSign, cw = 0.24, proud = 0.09) {
+  const zA = outSign > 0 ? zFace - 0.02 : zFace - proud;
+  const zB = outSign > 0 ? zFace + proud : zFace + 0.02;
+  return [
+    { id: `${id}_l`, kind: 'boxTrim', label, unit: 'LWH', material: 'charcoalTrim', x1: x1 - cw, x2: x1, y1: y1 - cw, y2: y2 + cw, z1: zA, z2: zB },
+    { id: `${id}_r`, kind: 'boxTrim', label, unit: 'LWH', material: 'charcoalTrim', x1: x2, x2: x2 + cw, y1: y1 - cw, y2: y2 + cw, z1: zA, z2: zB },
+    { id: `${id}_t`, kind: 'boxTrim', label, unit: 'LWH', material: 'charcoalTrim', x1: x1, x2: x2, y1: y2, y2: y2 + cw, z1: zA, z2: zB },
+    { id: `${id}_b`, kind: 'boxTrim', label, unit: 'LWH', material: 'charcoalTrim', x1: x1, x2: x2, y1: y1 - cw, y2: y1, z1: zA, z2: zB },
+  ];
+}
+
+function extCasingZ(id, label, z1, z2, y1, y2, xFace, outSign, cw = 0.24, proud = 0.09) {
+  const xA = outSign > 0 ? xFace - 0.02 : xFace - proud;
+  const xB = outSign > 0 ? xFace + proud : xFace + 0.02;
+  return [
+    { id: `${id}_l`, kind: 'boxTrim', label, unit: 'LWH', material: 'charcoalTrim', x1: xA, x2: xB, y1: y1 - cw, y2: y2 + cw, z1: z1 - cw, z2: z1 },
+    { id: `${id}_r`, kind: 'boxTrim', label, unit: 'LWH', material: 'charcoalTrim', x1: xA, x2: xB, y1: y1 - cw, y2: y2 + cw, z1: z2, z2: z2 + cw },
+    { id: `${id}_t`, kind: 'boxTrim', label, unit: 'LWH', material: 'charcoalTrim', x1: xA, x2: xB, y1: y2, y2: y2 + cw, z1: z1, z2: z2 },
+    { id: `${id}_b`, kind: 'boxTrim', label, unit: 'LWH', material: 'charcoalTrim', x1: xA, x2: xB, y1: y1 - cw, y2: y1, z1: z1, z2: z2 },
+  ];
+}
+
 export const LANEWAY_MAIN = {
   id: 'lwh_main',
   name: 'Laneway House — Main Floor (A2 LWH)',
@@ -62,12 +85,12 @@ export const LANEWAY_MAIN = {
     // --- West (Lane) exterior wall (Z = -55.58..-54.77) ---
     {
       id: 'lwh_m_ext_w', name: 'LWH Main West (Lane) Wall', kind: 'exteriorHardie', unit: 'LWH',
-      axis: 'x', z1: -55.58, z2: -54.77, x1: 0.00, x2: 18.58, y1: Y_WALL_BOT, y2: YU,
+      axis: 'x', z1: -55.58, z2: -54.77, x1: 0.00, x2: 18.58, y1: Y_WALL_BOT, y2: YU + 0.25,
       openings: [
         // 6040 Living window (6'-0" × 4'-0", sill 2'-8", head 6'-8")
         { id: 'op_lwh_w_6040', a1: 2.33, a2: 8.33, y1: Y0 + 2.67, y2: Y0 + 6.67 },
         // 2030SG Stair window (2'-0" × 3'-0", high landing per IMG_08)
-        { id: 'op_lwh_w_2030', a1: 15.25, a2: 17.25, y1: Y0 + 4.00, y2: Y0 + 7.00 },
+        { id: 'op_lwh_w_2030', a1: 15.25, a2: 17.25, y1: Y0 + 6.17, y2: Y0 + 9.17 },
       ],
     },
     // --- East (Garden) exterior wall (Z = -33.92..-33.08) ---
@@ -233,7 +256,7 @@ export const LANEWAY_MAIN = {
       panes: 2, casement: true, grids: false, note: '6\'-0" × 4\'-0", sill 2\'-8", head 6\'-8" (IMG_08)' },
     // West (Lane) Stair 2030SG
     { id: 'WL-W2', name: 'LWH Stair Lane Window', unit: 'LWH', model: '2030SG (Gridless)',
-      wallSide: 'rear', axis: 'x', z: -55.18, x1: 15.25, x2: 17.25, sillY: Y0 + 4.00, height: 3.00,
+      wallSide: 'rear', axis: 'x', z: -55.18, x1: 15.25, x2: 17.25, sillY: Y0 + 6.17, height: 3.00,
       panes: 1, casement: true, grids: false, tempered: true, note: '2\'-0" × 3\'-0" mid-stair landing window (IMG_08)' },
     // South (FRR HZ5) Living 5010SG high clerestory
     { id: 'WL-S1', name: 'LWH Living Clerestory Window', unit: 'LWH', model: '5010SG (Gridless)',
@@ -308,6 +331,16 @@ export const LANEWAY_MAIN = {
     // Carrier heat-pump condenser outside East Storage/Entry wall (IMG_07/IMG_40)
     { id: 'lwh_ac', kind: 'acCondenser', label: 'LWH Carrier Heat Pump Condenser', unit: 'LWH',
       x1: 11.40, x2: 13.80, z1: -32.75, z2: -31.05, y1: L.lwhAvgGrade + 0.15, height: 2.50 },
+    // Exterior decorative charcoal trim casings (6" flat proud) — Main Floor (9 openings)
+    ...extCasingX('cas_lwh_w1', 'WL-W1 Living Window Casing', 2.33, 8.33, Y0 + 2.67, Y0 + 6.67, -55.58, -1),
+    ...extCasingX('cas_lwh_w2', 'WL-W2 Stair Window Casing', 15.25, 17.25, Y0 + 6.17, Y0 + 9.17, -55.58, -1),
+    ...extCasingX('cas_lwh_e1', 'WL-E1 Sidelite Window Casing', 1.25, 2.75, Y0 + 2.67, Y0 + 6.67, -33.08, +1),
+    ...extCasingX('cas_lwh_entry', 'DL-E1+ESL1/2 Entry Door Casing', 2.83, 7.83, Y0, Y0 + 6.67, -33.08, +1),
+    ...extCasingX('cas_lwh_e2', 'WL-E2 Sidelite Window Casing', 7.91, 9.41, Y0 + 2.67, Y0 + 6.67, -33.08, +1),
+    ...extCasingX('cas_lwh_stor', 'DL-E2 Storage Door Casing', 14.35, 17.35, Y0, Y0 + 6.67, -33.08, +1),
+    ...extCasingZ('cas_lwh_n1', 'WL-N1 Kitchen Window Casing', -44.04, -40.04, Y0 + 3.50, Y0 + 4.75, 18.58, +1),
+    ...extCasingZ('cas_lwh_s1', 'WL-S1 Clerestory Window Casing', -53.75, -48.75, Y0 + 6.50, Y0 + 7.50, 0.00, -1),
+    ...extCasingZ('cas_lwh_s2', 'WL-S2 Dining Window Casing', -37.92, -35.92, Y0 + 2.67, Y0 + 6.67, 0.00, -1),
   ],
 
   // =========================================================================
@@ -346,7 +379,7 @@ export const LANEWAY_UPPER = {
       x1: 9.90, x2: 18.58, z1: -46.60, z2: -39.58, yTop: YU, thickness: 1.00 },
     // East Gable Dormer Bay (6'-11" × 3'-5" over Ensuite tub alcove)
     { id: 'lwh_u_slab_edorm', label: 'LWH East Gable Dormer Slab (Ensuite)', unit: 'LWH', material: 'tileBath',
-      x1: 8.35, x2: 15.15, z1: -39.58, z2: -33.08, yTop: YU, thickness: 1.00 },
+      x1: 8.30, x2: 15.25, z1: -39.58, z2: -33.08, yTop: YU, thickness: 1.00 },
   ],
 
   // =========================================================================
@@ -388,7 +421,7 @@ export const LANEWAY_UPPER = {
     // --- West Shed Dormer (Bedroom w/ 2-panel horizontal slider window per IMG_08 photo override) ---
     {
       id: 'lwh_u_wdorm_front', name: 'LWH West Shed Dormer Front Wall', kind: 'exteriorHardie', unit: 'LWH',
-      axis: 'x', z1: -53.15, z2: -52.42, x1: 0.81, x2: 9.90, y1: YU, y2: YU + 7.10,
+      axis: 'x', z1: -53.15, z2: -52.42, x1: 0.81, x2: 9.90, y1: YU, y2: YU + 8.31,
       openings: [
         // 6040 2-panel horizontal slider window (photo override IMG_08 — no deck patio door!)
         { id: 'op_lwh_u_6040', a1: 2.33, a2: 8.33, y1: YU + 2.50, y2: YU + 6.30 },
@@ -397,25 +430,25 @@ export const LANEWAY_UPPER = {
     { id: 'lwh_u_deck_cheek_n', name: 'LWH Upper North Deck Cheek Wall', kind: 'exteriorHardie', unit: 'LWH',
       axis: 'z', x1: 9.90, x2: 10.65, z1: -55.58, z2: -52.42, y1: YU, y2: YU + 2.42 },
     { id: 'lwh_u_wdorm_cheek_n', name: 'LWH West Shed Dormer North Cheek', kind: 'exteriorHardie', unit: 'LWH',
-      axis: 'z', x1: 9.90, x2: 10.65, z1: -52.42, z2: -49.08, y1: YU, y2: YU + 7.10 },
+      axis: 'z', x1: 9.90, x2: 10.65, z1: -52.42, z2: -49.08, y1: YU, y2: YU + 8.31 },
 
     // --- East Main Knee Walls (flanking East Gable Dormer) ---
     { id: 'lwh_u_ext_e_s', name: 'LWH Upper East South Wall', kind: 'exteriorHardie', unit: 'LWH',
-      axis: 'x', z1: -40.35, z2: -39.58, x1: 0.81, x2: 8.35, y1: YU, y2: YU + 6.30 },
+      axis: 'x', z1: -40.35, z2: -39.58, x1: 0.81, x2: 8.30, y1: YU, y2: YU + 6.30 },
     { id: 'lwh_u_ext_e_n', name: 'LWH Upper East North Wall', kind: 'exteriorHardie', unit: 'LWH',
-      axis: 'x', z1: -40.35, z2: -39.58, x1: 15.15, x2: 17.73, y1: YU, y2: YU + 6.30 },
+      axis: 'x', z1: -40.35, z2: -39.58, x1: 15.25, x2: 17.73, y1: YU, y2: YU + 6.30 },
 
     // --- East Gable Dormer (Ensuite Tub Bay, 8:12 gable) ---
     { id: 'lwh_u_edorm_s', name: 'LWH East Dormer South Cheek', kind: 'exteriorHardie', unit: 'LWH',
-      axis: 'z', x1: 8.35, x2: 9.15, z1: -39.58, z2: -33.92, y1: YU, y2: YU + 6.20 },
+      axis: 'z', x1: 8.30, x2: 9.10, z1: -39.58, z2: -33.92, y1: YU, y2: YU + 8.01 },
     { id: 'lwh_u_edorm_n', name: 'LWH East Dormer North Cheek', kind: 'exteriorHardie', unit: 'LWH',
-      axis: 'z', x1: 14.35, x2: 15.15, z1: -39.58, z2: -33.92, y1: YU, y2: YU + 6.20 },
+      axis: 'z', x1: 14.45, x2: 15.25, z1: -39.58, z2: -33.92, y1: YU, y2: YU + 8.01 },
     {
       id: 'lwh_u_edorm_e', name: 'LWH East Dormer End Wall (Ensuite)', kind: 'exteriorHardie', unit: 'LWH',
-      axis: 'x', z1: -33.92, z2: -33.08, x1: 8.35, x2: 15.15, y1: YU, y2: YU + 6.20,
+      axis: 'x', z1: -33.92, z2: -33.08, x1: 8.30, x2: 15.25, y1: YU, y2: YU + 8.01,
       openings: [
         // 3020SG frosted Ensuite window above tub (3'-0" × 2'-0", IMG_07)
-        { id: 'op_lwh_u_e_3020', a1: 10.25, a2: 13.25, y1: YU + 3.50, y2: YU + 5.50 },
+        { id: 'op_lwh_u_e_3020', a1: 10.28, a2: 13.28, y1: YU + 4.65, y2: YU + 6.65 },
       ],
     },
 
@@ -461,7 +494,7 @@ export const LANEWAY_UPPER = {
       panes: 1, casement: true, grids: false, tempered: true, note: '2\'-0" × 3\'-0" North gable stair landing window (IMG_08)' },
     // East Gable Dormer Ensuite 3020SG Frosted (2-panel slider w/ center mullion, IMG_07)
     { id: 'WL-U3', name: 'LWH Ensuite Dormer Window (Frosted)', unit: 'LWH', model: '3020SG Frosted (Gridless)',
-      wallSide: 'front', axis: 'x', z: -33.50, x1: 10.25, x2: 13.25, sillY: YU + 3.50, height: 2.00,
+      wallSide: 'front', axis: 'x', z: -33.50, x1: 10.28, x2: 13.28, sillY: YU + 4.65, height: 2.00,
       panes: 2, casement: true, grids: false, tempered: true, note: '3\'-0" × 2\'-0" frosted 2-panel slider w/ center mullion (IMG_07)' },
   ],
 
@@ -503,6 +536,11 @@ export const LANEWAY_UPPER = {
     // Bedroom linen nook (1'-1" deep built-in along stair hall)
     { id: 'lwh_bed_linen', kind: 'boxTrim', label: 'LWH Bedroom Linen Nook (1\'-1"×3\'-0")', unit: 'LWH',
       material: 'bsmtKitchen', x1: 10.80, x2: 13.80, z1: -46.40, z2: -45.32, y1: YU, y2: YU + 6.40 },
+    // Exterior decorative charcoal trim casings (6" flat proud) — Upper Floor (4 openings)
+    ...extCasingX('cas_lwh_u0', 'WL-U0 West Dormer Window Casing', 2.33, 8.33, YU + 2.50, YU + 6.30, -53.15, -1),
+    ...extCasingX('cas_lwh_u3', 'WL-U3 Ensuite Dormer Window Casing', 10.28, 13.28, YU + 4.65, YU + 6.65, -33.08, +1),
+    ...extCasingZ('cas_lwh_u2', 'WL-U2 Stair Upper Window Casing', -45.35, -43.35, YU + 3.00, YU + 6.00, 18.58, +1),
+    ...extCasingZ('cas_lwh_u1', 'WL-U1 Bedroom South Window Casing', -45.83, -42.83, YU + 3.00, YU + 5.00, 0.00, -1),
   ],
 
   // =========================================================================

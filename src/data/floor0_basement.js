@@ -20,6 +20,31 @@ const Y_CY = L.courtyard;       // -0.50 (EL. 202.90')
 const Y_FY = L.frontYard;       //  1.20 (EL. 204.60')
 const Y_MID = -0.58;            // Mid-landing between lower (7R) & upper (8R) flights
 
+// Helper for crisp 6" exterior charcoal window trim casings proud of cladding/concrete
+function extCasingX(id, label, unit, x1, x2, y1, y2, zFace, outSign, cw = 0.24, proud = 0.09, maxTop = Infinity) {
+  const zA = outSign > 0 ? zFace - 0.02 : zFace - proud;
+  const zB = outSign > 0 ? zFace + proud : zFace + 0.02;
+  const yTop = Math.min(y2 + cw, maxTop);
+  return [
+    { id: `${id}_l`, kind: 'boxTrim', label, unit, material: 'charcoalTrim', x1: x1 - cw, x2: x1, y1: y1 - cw, y2: yTop, z1: zA, z2: zB },
+    { id: `${id}_r`, kind: 'boxTrim', label, unit, material: 'charcoalTrim', x1: x2, x2: x2 + cw, y1: y1 - cw, y2: yTop, z1: zA, z2: zB },
+    ...(yTop > y2 ? [{ id: `${id}_t`, kind: 'boxTrim', label, unit, material: 'charcoalTrim', x1: x1, x2: x2, y1: y2, y2: yTop, z1: zA, z2: zB }] : []),
+    { id: `${id}_b`, kind: 'boxTrim', label, unit, material: 'charcoalTrim', x1: x1, x2: x2, y1: y1 - cw, y2: y1, z1: zA, z2: zB },
+  ];
+}
+
+function extCasingZ(id, label, unit, z1, z2, y1, y2, xFace, outSign, cw = 0.24, proud = 0.09, maxTop = Infinity) {
+  const xA = outSign > 0 ? xFace - 0.02 : xFace - proud;
+  const xB = outSign > 0 ? xFace + proud : xFace + 0.02;
+  const yTop = Math.min(y2 + cw, maxTop);
+  return [
+    { id: `${id}_l`, kind: 'boxTrim', label, unit, material: 'charcoalTrim', x1: xA, x2: xB, y1: y1 - cw, y2: yTop, z1: z1 - cw, z2: z1 },
+    { id: `${id}_r`, kind: 'boxTrim', label, unit, material: 'charcoalTrim', x1: xA, x2: xB, y1: y1 - cw, y2: yTop, z1: z2, z2: z2 + cw },
+    ...(yTop > y2 ? [{ id: `${id}_t`, kind: 'boxTrim', label, unit, material: 'charcoalTrim', x1: xA, x2: xB, y1: y2, y2: yTop, z1: z1, z2: z2 }] : []),
+    { id: `${id}_b`, kind: 'boxTrim', label, unit, material: 'charcoalTrim', x1: xA, x2: xB, y1: y1 - cw, y2: y1, z1: z1, z2: z2 },
+  ];
+}
+
 export const FLOOR0_BASEMENT = {
   id: 'basement',
   name: 'Main House — Basement & Legal Suite (Sheet A2)',
@@ -1117,6 +1142,18 @@ export const FLOOR0_BASEMENT = {
       unit: 'Main',
       x: 9.20, z: 22.80, y1: Y0, radius: 0.85, height: 5.00,
     },
+
+    // --- EXTERIOR WINDOW CASINGS (6" proud charcoal trim, S/N clamped <= 3.14 to clear f1_baseband) ---
+    ...extCasingZ('cas_bsmt_bed1_s', '4016 Bed 1 South Clerestory Casing', 'Suite', 0.89, 4.89, Y0 + 6.00, Y0 + 7.33, 0.125, -1, 0.24, 0.09, Y_CLG),
+    ...extCasingZ('cas_bsmt_bed2_s', '4016 Bed 2 South Clerestory Casing', 'Suite', 14.63, 18.63, Y0 + 6.00, Y0 + 7.33, 0.125, -1, 0.24, 0.09, Y_CLG),
+    ...extCasingZ('cas_bsmt_main_bath_s', '2010SG Main Bath South Clerestory Casing', 'Main', 32.25, 34.25, Y0 + 6.33, Y0 + 7.33, 0.125, -1, 0.24, 0.09, Y_CLG),
+    ...extCasingZ('cas_bsmt_suite_n', '4016 Suite Living North Clerestory Casing', 'Suite', 3.79, 7.79, Y0 + 6.00, Y0 + 7.33, 26.042, +1, 0.24, 0.09, Y_CLG),
+    ...extCasingZ('cas_bsmt_suite_bath_n', '2016SG Suite Bath North Clerestory Casing', 'Suite', 17.37, 19.37, Y0 + 6.00, Y0 + 7.33, 26.042, +1, 0.24, 0.09, Y_CLG),
+    ...extCasingZ('cas_bsmt_rec_n', '4016 Main Rec North Clerestory Casing', 'Main', 28.25, 32.25, Y0 + 6.00, Y0 + 7.33, 26.042, +1, 0.24, 0.09, Y_CLG),
+    ...extCasingX('cas_bsmt_suite_w', '6650SG Suite Rear Window Casing', 'Suite', 15.18, 21.60, Y0 + 1.50, Y0 + 6.50, 0.15, -1),
+    ...extCasingX('cas_bsmt_rec_e1', '2640 Front Well Window South Casing', 'Main', 13.85, 16.35, Y0 + 2.67, Y0 + 6.67, 36.42, +1),
+    ...extCasingX('cas_bsmt_rec_e2', '2640 Front Well Window Center Casing', 'Main', 16.69, 19.19, Y0 + 2.67, Y0 + 6.67, 36.42, +1),
+    ...extCasingX('cas_bsmt_rec_e3', '2640 Front Well Window North Casing', 'Main', 19.52, 22.02, Y0 + 2.67, Y0 + 6.67, 36.42, +1),
   ],
 
   // =========================================================================

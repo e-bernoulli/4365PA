@@ -29,7 +29,7 @@ export const FLOOR3_ROOFTOP = {
     { id: 'r_deck_nw_leg', label: 'Rooftop Deck NW Leg (18\'-1 1/4" North Length)', unit: 'Main', material: 'rooftopDeck', isDeck: true,
       x1: 13.50, x2: 23.42, z1: 2.70, z2: 4.80, yTop: Y0, thickness: 0.35 },
     { id: 'r_deck_ne_leg', label: 'Rooftop Deck East Landing Leg', unit: 'Main', material: 'rooftopDeck', isDeck: true,
-      x1: 12.50, x2: 23.42, z1: 20.80, z2: 25.00, yTop: Y0, thickness: 0.35 },
+      x1: 12.50, x2: 23.42, z1: 20.80, z2: 24.92, yTop: Y0, thickness: 0.35 },
   ],
 
   // 2. SHAKE-CLAD LOW PARAPET WALLS (~1'-6") + STAIR BULKHEAD ENCLOSURE
@@ -46,19 +46,19 @@ export const FLOOR3_ROOFTOP = {
     { id: 'r_par_north', name: 'Rooftop Parapet (North)', unit: 'Main', kind: 'exteriorHardie',
       axis: 'z', x1: 23.42, x2: 23.92, z1: 2.70, z2: 25.50, y1: Y0 - 0.35, y2: Y_PAR },
     { id: 'r_par_ne', name: 'Rooftop Parapet (NE Front)', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'x', z1: 25.00, z2: 25.50, x1: 12.50, x2: 23.42, y1: Y0 - 0.35, y2: Y_PAR },
+      axis: 'x', z1: 24.42, z2: 24.92, x1: 12.50, x2: 23.42, y1: Y0 - 0.35, y2: Y_PAR },
 
     // Stairwell access enclosure tucked cleanly INSIDE the full-width tall East front hipped roof (roof.js)
     // West wall meets rooftop deck behind front hip ridge (z=24.92); outer S/E walls stay below roof slope.
     { id: 'r_bh_west', name: 'Stair Bulkhead West Wall', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'x', z1: 20.80, z2: 21.33, x1: 2.75, x2: 12.50, y1: Y0, y2: Y_PAR + 0.05 },
+      axis: 'x', z1: 20.80, z2: 21.33, x1: 2.75, x2: 12.50, y1: Y0, y2: Y0 + 3.56 },
     { id: 'r_bh_north', name: 'Stair Bulkhead North Wall (Deck Entry)', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'z', x1: 12.00, x2: 12.50, z1: 21.33, z2: 24.45, y1: Y0, y2: Y_PAR + 0.05,
+      axis: 'z', x1: 12.00, x2: 12.50, z1: 21.33, z2: 24.45, y1: Y0, y2: Y0 + 3.56,
       openings: [
-        { a1: 21.33, a2: 24.33, y1: Y0, y2: Y_PAR + 0.05 },
+        { a1: 21.33, a2: 24.33, y1: Y0, y2: Y0 + 3.56 },
       ] },
     { id: 'r_bh_north_east', name: 'Stair Bulkhead North Wall (East Return)', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'z', x1: 12.00, x2: 12.50, z1: 24.45, z2: 25.00, y1: Y0, y2: Y_PAR + 0.05 },
+      axis: 'z', x1: 12.00, x2: 12.50, z1: 24.45, z2: 24.92, y1: Y0, y2: Y0 + 3.56 },
   ],
 
   // 3. BULKHEAD EXTERIOR DOOR (3068SG full-light door opening onto rooftop deck)
@@ -77,7 +77,7 @@ export const FLOOR3_ROOFTOP = {
     { id: 'r_rail_frameless', kind: 'glassGuard', glassMat: 'rooftopGlass', frameless: true,
       isDeck: true, height: 2.0, y: Y_CAP,
       pts: [
-        [12.50, 25.25], [23.67, 25.25], [23.67, 2.45],
+        [12.50, 24.67], [23.67, 24.67], [23.67, 2.45],
         [13.25, 2.45], [13.25, 4.55], [2.50, 4.55], [2.50, 20.80],
       ] },
   ],
@@ -96,7 +96,7 @@ export const FLOOR3_ROOFTOP = {
     { id: 'r_cap_north', label: 'Parapet Cap Flashing (North)', unit: 'Main',
       kind: 'boxTrim', material: 'charcoalFascia', x1: 23.36, x2: 23.98, z1: 2.76, z2: 25.56, y1: Y_PAR, y2: Y_CAP },
     { id: 'r_cap_ne', label: 'Parapet Cap Flashing (NE Front)', unit: 'Main',
-      kind: 'boxTrim', material: 'charcoalFascia', x1: 12.44, x2: 23.36, z1: 24.94, z2: 25.56, y1: Y_PAR, y2: Y_CAP },
+      kind: 'boxTrim', material: 'charcoalFascia', x1: 12.44, x2: 23.36, z1: 24.36, z2: 24.92, y1: Y_PAR, y2: Y_CAP },
 
     // Wet BAR / Counter beside stair bulkhead (Sheet A3 p03)
     { id: 'r_wet_bar', label: 'Rooftop Wet Bar & Prep Sink', unit: 'Main',
