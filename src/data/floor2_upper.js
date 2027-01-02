@@ -94,11 +94,14 @@ export const FLOOR2_UPPER = {
         { a1: 1.50, a2: 11.50, y1: Y0, y2: Y0 + HDR }, // 2670SG + 2x2670SG + 2670SG rear balcony slider
       ] },
     { id: 'u_ext_nw_step', name: 'NW Rear Step Wall', unit: 'Main', kind: 'exteriorHardie',
-      axis: 'z', x1: 13.50, x2: 14.33, z1: 0.00, z2: 2.83, y1: Y_MAIN_CLG, y2: Y1_REAR },
+      axis: 'z', x1: 13.50, x2: 14.33, z1: 0.00, z2: 2.83, y1: Y_MAIN_CLG, y2: Y1_REAR,
+      openings: [
+        { a1: 0.83, a2: 1.83, y1: 18.48, y2: 21.48 }, // 1030 Master Ensuite step window
+      ] },
     { id: 'u_ext_nw_rear', name: 'NW Rear Wall (Master Ensuite)', unit: 'Main', kind: 'exteriorHardie',
       axis: 'x', z1: 0.00, z2: 0.83, x1: 13.50, x2: 26.17, y1: Y_MAIN_CLG, y2: Y1_REAR,
       openings: [
-        { a1: 18.67, a2: 23.67, y1: Y0 + 3.5, y2: Y0 + HDR }, // 5036SG over tub
+        { a1: 19.61, a2: 24.61, y1: 17.98, y2: 21.48 }, // 5036SG over tub
       ] },
     { id: 'u_ext_north_rear', name: 'North HZ5 Wall (Rear/Mid)', unit: 'Main', kind: 'exteriorHardie',
       axis: 'z', x1: 25.33, x2: 26.17, z1: 0.83, z2: 28.83, y1: Y_MAIN_CLG, y2: Y1_REAR,
@@ -111,15 +114,15 @@ export const FLOOR2_UPPER = {
     { id: 'u_ext_south_rear', name: 'South HZ5 Wall (Rear/Stair)', unit: 'Main', kind: 'exteriorHardie',
       axis: 'z', x1: 0.00, x2: 0.83, z1: 2.00, z2: 28.83, y1: Y_MAIN_CLG, y2: Y1_REAR,
       openings: [
-        { a1: 18.33, a2: 20.33, y1: Y0 + 3.5, y2: Y0 + HDR }, // 2036 Laundry
-        { a1: 24.33, a2: 28.33, y1: Y0 + 2.0, y2: Y0 + HDR }, // 4050SG Stairwell
+        { a1: 18.33, a2: 20.33, y1: Y0 + 3.5, y2: Y0 + HDR },     // 2036 Laundry
+        { a1: 23.00, a2: 27.00, y1: Y_MAIN_CLG, y2: 16.32 },     // 4050SG Mid-landing Stairwell (upper half)
       ] },
     { id: 'u_ext_south_front', name: 'South HZ5 Wall (Front Bath)', unit: 'Main', kind: 'exteriorHardie',
       axis: 'z', x1: 0.00, x2: 0.83, z1: 28.83, z2: 34.83, y1: Y_MAIN_CLG, y2: Y1_FRONT },
     { id: 'u_ext_se_front', name: 'SE Front Wall (Front Bath, 5" Cantilever)', unit: 'Main', kind: 'exteriorHardie',
       axis: 'x', z1: 34.00, z2: 34.83, x1: 0.00, x2: 10.58, y1: Y_MAIN_CLG, y2: Y1_FRONT,
       openings: [
-        { a1: 3.50, a2: 6.00, y1: Y0 + 3.0, y2: Y0 + HDR }, // 2640SG Front Bath
+        { a1: 3.63, a2: 6.13, y1: 18.48, y2: 22.48 }, // 2640SG Front Bath (4'-0"..8'-0" AFF)
       ] },
     { id: 'u_ext_ne_step', name: 'NE Front Bump Step Wall', unit: 'Main', kind: 'exteriorHardie',
       axis: 'z', x1: 9.75, x2: 10.58, z1: 34.00, z2: 36.50, y1: Y_MAIN_CLG, y2: Y1_FRONT },
@@ -214,8 +217,11 @@ export const FLOOR2_UPPER = {
   // 4. WINDOWS (Dual-tone charcoal ext / white int w/ colonial muntin grids on ALL Main House windows)
   windows: [
     { id: 'u_win_ensuite_w', name: 'Master Ensuite Rear Window', model: '5036SG', unit: 'Main',
-      axis: 'x', x1: 18.67, x2: 23.67, z: 0.42, sillY: Y0 + 3.5, height: 3.5, wallSide: 'rear',
+      axis: 'x', x1: 19.61, x2: 24.61, z: 0.42, sillY: 17.98, height: 3.50, wallSide: 'rear',
       panes: 2, grids: true, gridCols: 2, gridRows: 2, note: 'Tempered glass over freestanding oval tub (IMG_65)' },
+    { id: 'u_win_ensuite_step', name: 'Master Ensuite Step Window', model: '1030', unit: 'Main',
+      axis: 'z', z1: 0.83, z2: 1.83, x: 13.915, sillY: 18.48, height: 3.00, wallSide: 'left',
+      panes: 1, grids: true, gridCols: 1, gridRows: 2, note: '1\'-0" × 3\'-0" shower step window facing South over SW balcony' },
     { id: 'u_win_bed2_n1', name: 'Bedroom 2 North Window (West)', model: '2036', unit: 'Main',
       axis: 'z', z1: 15.50, z2: 17.50, x: 25.75, sillY: Y0 + 3.5, height: 3.5, wallSide: 'right',
       panes: 1, grids: true, gridCols: 2, gridRows: 2, note: 'HZ5 FRR side wall, 2\'-0" × 3\'-6"' },
@@ -226,11 +232,11 @@ export const FLOOR2_UPPER = {
       axis: 'z', z1: 18.33, z2: 20.33, x: 0.42, sillY: Y0 + 3.5, height: 3.5, wallSide: 'left',
       panes: 1, grids: true, gridCols: 2, gridRows: 2, note: 'HZ5 FRR side wall, 2\'-0" × 3\'-6"' },
     { id: 'u_win_stair_s', name: 'Stairwell South Window', model: '4050SG', unit: 'Main',
-      axis: 'z', z1: 24.33, z2: 28.33, x: 0.42, sillY: Y0 + 2.0, height: 5.0, wallSide: 'left',
-      panes: 2, grids: true, gridCols: 2, gridRows: 2, tempered: false, note: 'Tempered safety glass illuminating mid-landing' },
+      axis: 'z', z1: 23.00, z2: 27.00, x: 0.42, sillY: 11.32, height: 5.00, wallSide: 'left',
+      panes: 2, grids: true, gridCols: 2, gridRows: 2, tempered: false, note: 'Tempered safety glass illuminating mid-landing (Y=11.32..16.32)' },
     { id: 'u_win_bath_e', name: 'Front Bathroom East Window', model: '2640SG', unit: 'Main',
-      axis: 'x', x1: 3.50, x2: 6.00, z: 34.42, sillY: Y0 + 3.0, height: 4.0, wallSide: 'front',
-      panes: 1, grids: true, gridCols: 2, gridRows: 2, note: '2\'-6" × 4\'-0" frosted privacy glass (IMG_74)' },
+      axis: 'x', x1: 3.63, x2: 6.13, z: 34.42, sillY: 18.48, height: 4.00, wallSide: 'front',
+      panes: 1, grids: true, gridCols: 2, gridRows: 2, note: '2\'-6" × 4\'-0" frosted privacy glass (Y=18.48..22.48, IMG_74)' },
     { id: 'u_win_bay_l', name: 'Bed 3 Bay Window (Left)', model: '3260', unit: 'Main',
       axis: 'x', x1: 14.59, x2: 17.76, z: 37.66, sillY: Y0 + 2.0, height: 6.0, wallSide: 'front',
       panes: 1, grids: true, gridCols: 2, gridRows: 3, note: '3\'-2" × 6\'-0" over 24" AFF bay window seat (IMG_72)' },
@@ -265,16 +271,21 @@ export const FLOOR2_UPPER = {
       kind: 'boxTrim', material: 'masterBathWall', x1: 14.33, x2: 25.33, y1: Y0, y2: Y1_REAR, z1: 9.09, z2: 9.17, shadow: false },
     { id: 'u_ens_wall_north', label: 'Master Ensuite North Wall Tile', unit: 'Main',
       kind: 'boxTrim', material: 'masterBathWall', x1: 25.25, x2: 25.33, y1: Y0, y2: Y1_REAR, z1: 0.83, z2: 9.09, shadow: false },
-    { id: 'u_ens_wall_shower', label: 'Master Ensuite Shower Tile Panel', unit: 'Main',
-      kind: 'boxTrim', material: 'masterBathWall', x1: 14.33, x2: 14.41, y1: Y0, y2: Y1_REAR, z1: 0.83, z2: 4.10, shadow: false },
+    // Master Ensuite Shower Tile Panel notched around 1030 step window (z=0.83..1.83, y=18.48..21.48)
+    { id: 'u_ens_wall_shower_low', label: 'Master Ensuite Shower Tile (Below 1030)', unit: 'Main',
+      kind: 'boxTrim', material: 'masterBathWall', x1: 14.33, x2: 14.41, y1: Y0, y2: 18.48, z1: 0.83, z2: 1.83, shadow: false },
+    { id: 'u_ens_wall_shower_hdr', label: 'Master Ensuite Shower Tile (Above 1030)', unit: 'Main',
+      kind: 'boxTrim', material: 'masterBathWall', x1: 14.33, x2: 14.41, y1: 21.48, y2: Y1_REAR, z1: 0.83, z2: 1.83, shadow: false },
+    { id: 'u_ens_wall_shower_e', label: 'Master Ensuite Shower Tile (East of 1030)', unit: 'Main',
+      kind: 'boxTrim', material: 'masterBathWall', x1: 14.33, x2: 14.41, y1: Y0, y2: Y1_REAR, z1: 1.83, z2: 4.10, shadow: false },
     { id: 'u_ens_wall_west_low', label: 'Master Ensuite West Tile (Below 5036SG)', unit: 'Main',
-      kind: 'boxTrim', material: 'masterBathWall', x1: 14.33, x2: 25.33, y1: Y0, y2: Y0 + 3.5, z1: 0.83, z2: 0.91, shadow: false },
+      kind: 'boxTrim', material: 'masterBathWall', x1: 14.33, x2: 25.33, y1: Y0, y2: 17.98, z1: 0.83, z2: 0.91, shadow: false },
     { id: 'u_ens_wall_west_l', label: 'Master Ensuite West Tile (Left of 5036SG)', unit: 'Main',
-      kind: 'boxTrim', material: 'masterBathWall', x1: 14.33, x2: 18.67, y1: Y0 + 3.5, y2: Y1_REAR, z1: 0.83, z2: 0.91, shadow: false },
+      kind: 'boxTrim', material: 'masterBathWall', x1: 14.33, x2: 19.61, y1: 17.98, y2: Y1_REAR, z1: 0.83, z2: 0.91, shadow: false },
     { id: 'u_ens_wall_west_r', label: 'Master Ensuite West Tile (Right of 5036SG)', unit: 'Main',
-      kind: 'boxTrim', material: 'masterBathWall', x1: 23.67, x2: 25.33, y1: Y0 + 3.5, y2: Y1_REAR, z1: 0.83, z2: 0.91, shadow: false },
+      kind: 'boxTrim', material: 'masterBathWall', x1: 24.61, x2: 25.33, y1: 17.98, y2: Y1_REAR, z1: 0.83, z2: 0.91, shadow: false },
     { id: 'u_ens_wall_west_hdr', label: 'Master Ensuite West Tile (Above 5036SG)', unit: 'Main',
-      kind: 'boxTrim', material: 'masterBathWall', x1: 18.67, x2: 23.67, y1: Y0 + HDR, y2: Y1_REAR, z1: 0.83, z2: 0.91, shadow: false },
+      kind: 'boxTrim', material: 'masterBathWall', x1: 19.61, x2: 24.61, y1: 21.48, y2: Y1_REAR, z1: 0.83, z2: 0.91, shadow: false },
 
     // Master Ensuite dual-sink greige slab vanity w/ makeup station bridge + white quartz top
     { id: 'u_ens_vanity_l', label: 'Master Ensuite Vanity (Left Sink)', unit: 'Main',
@@ -334,12 +345,13 @@ export const FLOOR2_UPPER = {
       kind: 'windowSeat', x1: 13.63, x2: 22.25, z1: 35.15, z2: 36.83, y1: Y0, height: 2.0 },
 
     // --- EXTERIOR WINDOW CASINGS (6" proud charcoal trim matching floor1_main.js) ---
-    ...extCasingX('cas_u_ensuite_w', '5036SG Master Ensuite Window Casing', 18.67, 23.67, Y0 + 3.5, Y0 + HDR, 0.00, -1),
+    ...extCasingX('cas_u_ensuite_w', '5036SG Master Ensuite Window Casing', 19.61, 24.61, 17.98, 21.48, 0.00, -1),
+    ...extCasingZ('cas_u_ensuite_step', '1030 Master Ensuite Step Window Casing', 0.83, 1.83, 18.48, 21.48, 13.50, -1),
     ...extCasingZ('cas_u_bed2_n1', '2036 Bed 2 West Window Casing', 15.50, 17.50, Y0 + 3.5, Y0 + HDR, 26.17, +1),
     ...extCasingZ('cas_u_bed2_n2', '2036 Bed 2 East Window Casing', 22.50, 24.50, Y0 + 3.5, Y0 + HDR, 26.17, +1),
     ...extCasingZ('cas_u_laundry_s', '2036 Laundry Window Casing', 18.33, 20.33, Y0 + 3.5, Y0 + HDR, 0.00, -1),
-    ...extCasingZ('cas_u_stair_s', '4050SG Stairwell Window Casing', 24.33, 28.33, Y0 + 2.0, Y0 + HDR, 0.00, -1),
-    ...extCasingX('cas_u_bath_e', '2640SG Front Bath Window Casing', 3.50, 6.00, Y0 + 3.0, Y0 + HDR, 34.83, +1),
+    ...extCasingZ('cas_u_stair_s', '4050SG Stairwell Window Casing', 23.00, 27.00, 11.32, 16.32, 0.00, -1),
+    ...extCasingX('cas_u_bath_e', '2640SG Front Bath Window Casing', 3.63, 6.13, 18.48, 22.48, 34.83, +1),
     ...extCasingX('cas_u_bay_l', '3260 Bay Left Window Casing', 14.59, 17.76, Y0 + 2.0, Y0 + 8.0, 38.00, +1),
     ...extCasingX('cas_u_bay_r', '3260 Bay Right Window Casing', 18.13, 21.30, Y0 + 2.0, Y0 + 8.0, 38.00, +1),
   ],

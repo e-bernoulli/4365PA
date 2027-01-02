@@ -174,9 +174,9 @@ export const FLOOR0_BASEMENT = {
       x1: 0.125, x2: 0.792, z1: -3.00, z2: 36.42,
       y1: Y_CY, y2: Y_TOP,
       openings: [
-        { a1: 0.89, a2: 4.89, y1: Y0 + 6.00, y2: Y0 + 7.33 },   // Bed 1 4016
-        { a1: 14.63, a2: 18.63, y1: Y0 + 6.00, y2: Y0 + 7.33 }, // Bed 2 4016
-        { a1: 32.25, a2: 34.25, y1: Y0 + 6.33, y2: Y0 + 7.33 }, // Main Bath 2010SG frosted
+        { a1: 0.893, a2: 4.893, y1: 1.15, y2: 3.15 },   // Bed 1 4016 (2'-0" tall, 6'-0"..8'-0" AFF)
+        { a1: 14.627, a2: 18.627, y1: 1.65, y2: 3.15 }, // Bed 2 4016 (1'-6" tall, 6'-6"..8'-0" AFF)
+        { a1: 32.247, a2: 34.247, y1: 1.65, y2: 3.15 }, // Main Bath 2010SG frosted (1'-6" tall)
       ],
     },
 
@@ -199,9 +199,9 @@ export const FLOOR0_BASEMENT = {
       x1: 25.375, x2: 26.042, z1: 0.15, z2: 36.42,
       y1: Y_CY, y2: Y_TOP,
       openings: [
-        { a1: 3.79, a2: 7.79, y1: Y0 + 6.00, y2: Y0 + 7.33 },   // Suite Living 4016
-        { a1: 17.37, a2: 19.37, y1: Y0 + 6.00, y2: Y0 + 7.33 }, // Suite Bath 2016SG frosted
-        { a1: 28.25, a2: 32.25, y1: Y0 + 6.00, y2: Y0 + 7.33 }, // Main Rec 4016
+        { a1: 3.793, a2: 7.793, y1: 1.65, y2: 3.15 },   // Suite Living 4016 (1'-6" tall, 6'-6"..8'-0" AFF)
+        { a1: 17.373, a2: 19.373, y1: 1.65, y2: 3.15 }, // Suite Bath 2016SG frosted (1'-6" tall)
+        { a1: 28.247, a2: 32.247, y1: 1.65, y2: 3.15 }, // Main Rec 4016 (1'-6" tall, 6'-6"..8'-0" AFF)
       ],
     },
 
@@ -282,8 +282,8 @@ export const FLOOR0_BASEMENT = {
       x1: 14.17, x2: 25.375, z1: 0.15, z2: 0.85,
       y1: Y0, y2: Y_TOP,
       openings: [
-        { a1: 15.18, a2: 21.60, y1: Y0 + 1.50, y2: Y0 + 6.50 }, // 6650SG (sill 1'-6" AFF)
-        { a1: 21.68, a2: 24.68, y1: Y0, y2: Y0 + 6.67 },        // CONFLICT-02: 3'-0" × 6'-8" (NOT 8'-0"!)
+        { a1: 15.18, a2: 21.68, y1: -2.123, y2: 3.15 }, // 6650SG (Y=-2.123..3.15, head 8'-0" AFF)
+        { a1: 21.68, a2: 24.68, y1: Y0, y2: Y0 + 6.67 }, // CONFLICT-02: 3'-0" × 6'-8" (NOT 8'-0"!)
       ],
     },
 
@@ -326,9 +326,9 @@ export const FLOOR0_BASEMENT = {
       x1: 0.792, x2: 25.375, z1: 35.75, z2: 36.42,
       y1: Y0, y2: Y_TOP,
       openings: [
-        { a1: 13.85, a2: 16.35, y1: Y0 + 2.67, y2: Y0 + 6.67 }, // 2640 #1 (sill 2'-8" AFF)
-        { a1: 16.69, a2: 19.19, y1: Y0 + 2.67, y2: Y0 + 6.67 }, // 2640 #2
-        { a1: 19.52, a2: 22.02, y1: Y0 + 2.67, y2: Y0 + 6.67 }, // 2640 #3
+        { a1: 13.853, a2: 16.353, y1: -0.85, y2: 3.15 }, // 2640 #1 (4'-0"..8'-0" AFF)
+        { a1: 16.687, a2: 19.187, y1: -0.85, y2: 3.15 }, // 2640 #2
+        { a1: 19.52, a2: 22.02, y1: -0.85, y2: 3.15 },   // 2640 #3
       ],
     },
     // Thin front HardieShingle skirt above grade flanking & above window well (IMG_03)
@@ -357,7 +357,7 @@ export const FLOOR0_BASEMENT = {
       kind: 'exteriorHardie',
       axis: 'x',
       x1: 13.00, x2: 23.50, z1: 36.42, z2: 36.50,
-      y1: Y0 + 6.67, y2: Y_TOP,
+      y1: 3.15, y2: Y_TOP,
     },
 
     // --- Front Window Well Concrete Retaining Curb Walls (rising to frontYard +1.20) ---
@@ -835,10 +835,10 @@ export const FLOOR0_BASEMENT = {
       model: '4016',
       unit: 'Suite',
       axis: 'z',
-      x: 0.458, z1: 0.89, z2: 4.89,
-      sillY: Y0 + 6.00, height: 1.33,
+      x: 0.458, z1: 0.893, z2: 4.893,
+      sillY: 1.15, height: 2.00,
       wallSide: 'left', panes: 2, grids: true,
-      note: '4\'-0" × 1\'-4" high clerestory (sill 6\'-0" AFF, HZ5 safety glass)',
+      note: '4\'-0" × 2\'-0" high clerestory (Y=1.15..3.15, 6\'-0"..8\'-0" AFF, HZ5 safety glass)',
     },
     {
       id: 'win_bsmt_bed2_s',
@@ -846,10 +846,10 @@ export const FLOOR0_BASEMENT = {
       model: '4016',
       unit: 'Suite',
       axis: 'z',
-      x: 0.458, z1: 14.63, z2: 18.63,
-      sillY: Y0 + 6.00, height: 1.33,
+      x: 0.458, z1: 14.627, z2: 18.627,
+      sillY: 1.65, height: 1.50,
       wallSide: 'left', panes: 2, grids: true,
-      note: '4\'-0" × 1\'-4" high clerestory (sill 6\'-0" AFF, HZ5 safety glass)',
+      note: '4\'-0" × 1\'-6" high clerestory (Y=1.65..3.15, 6\'-6"..8\'-0" AFF, HZ5 safety glass)',
     },
     {
       id: 'win_bsmt_main_bath_s',
@@ -857,10 +857,10 @@ export const FLOOR0_BASEMENT = {
       model: '2010SG',
       unit: 'Main',
       axis: 'z',
-      x: 0.458, z1: 32.25, z2: 34.25,
-      sillY: Y0 + 6.33, height: 1.00,
+      x: 0.458, z1: 32.247, z2: 34.247,
+      sillY: 1.65, height: 1.50,
       wallSide: 'left', panes: 1, grids: true, tempered: true,
-      note: '2\'-0" × 1\'-0" tempered frosted privacy window',
+      note: '2\'-0" × 1\'-6" tempered frosted privacy window (Y=1.65..3.15)',
     },
 
     // North Wall (wallSide: 'right', outSign = +1)
@@ -870,10 +870,10 @@ export const FLOOR0_BASEMENT = {
       model: '4016',
       unit: 'Suite',
       axis: 'z',
-      x: 25.708, z1: 3.79, z2: 7.79,
-      sillY: Y0 + 6.00, height: 1.33,
+      x: 25.708, z1: 3.793, z2: 7.793,
+      sillY: 1.65, height: 1.50,
       wallSide: 'right', panes: 2, grids: true,
-      note: '4\'-0" × 1\'-4" high clerestory (sill 6\'-0" AFF)',
+      note: '4\'-0" × 1\'-6" high clerestory (Y=1.65..3.15, 6\'-6"..8\'-0" AFF)',
     },
     {
       id: 'win_bsmt_suite_bath_n',
@@ -881,10 +881,10 @@ export const FLOOR0_BASEMENT = {
       model: '2016SG',
       unit: 'Suite',
       axis: 'z',
-      x: 25.708, z1: 17.37, z2: 19.37,
-      sillY: Y0 + 6.00, height: 1.33,
+      x: 25.708, z1: 17.373, z2: 19.373,
+      sillY: 1.65, height: 1.50,
       wallSide: 'right', panes: 1, grids: true, tempered: true,
-      note: '2\'-0" × 1\'-4" tempered frosted privacy window',
+      note: '2\'-0" × 1\'-6" tempered frosted privacy window (Y=1.65..3.15)',
     },
     {
       id: 'win_bsmt_rec_n',
@@ -892,10 +892,10 @@ export const FLOOR0_BASEMENT = {
       model: '4016',
       unit: 'Main',
       axis: 'z',
-      x: 25.708, z1: 28.25, z2: 32.25,
-      sillY: Y0 + 6.00, height: 1.33,
+      x: 25.708, z1: 28.247, z2: 32.247,
+      sillY: 1.65, height: 1.50,
       wallSide: 'right', panes: 2, grids: true,
-      note: '4\'-0" × 1\'-4" high clerestory (IMG_23)',
+      note: '4\'-0" × 1\'-6" high clerestory (Y=1.65..3.15, IMG_23)',
     },
 
     // West / NW Sunken Patio Wall (wallSide: 'rear', outSign = -1)
@@ -905,10 +905,10 @@ export const FLOOR0_BASEMENT = {
       model: '6650SG',
       unit: 'Suite',
       axis: 'x',
-      z: 0.50, x1: 15.18, x2: 21.60,
-      sillY: Y0 + 1.50, height: 5.00,
+      z: 0.50, x1: 15.18, x2: 21.68,
+      sillY: -2.123, height: 5.273,
       wallSide: 'rear', panes: 2, grids: true, gridCols: 2, gridRows: 3,
-      note: '6\'-6" × 5\'-0" patio picture/slider window (sill 1\'-6" AFF, IMG_06)',
+      note: '6\'-6" × 5\'-3" patio picture/slider window (Y=-2.123..3.15, head 8\'-0" AFF, IMG_06)',
     },
 
     // East Front Window Well (wallSide: 'front', outSign = +1, IMG_03 & IMG_23)
@@ -918,10 +918,10 @@ export const FLOOR0_BASEMENT = {
       model: '2640',
       unit: 'Main',
       axis: 'x',
-      z: 36.085, x1: 13.85, x2: 16.35,
-      sillY: Y0 + 2.67, height: 4.00,
+      z: 36.085, x1: 13.853, x2: 16.353,
+      sillY: -0.85, height: 4.00,
       wallSide: 'front', panes: 1, grids: true, gridCols: 2, gridRows: 2,
-      note: '2\'-6" × 4\'-0" egress window inside 3\'-0" front well (sill 2\'-8" AFF)',
+      note: '2\'-6" × 4\'-0" egress window inside 3\'-0" front well (Y=-0.85..3.15, 4\'-0"..8\'-0" AFF)',
     },
     {
       id: 'win_bsmt_rec_e2',
@@ -929,10 +929,10 @@ export const FLOOR0_BASEMENT = {
       model: '2640',
       unit: 'Main',
       axis: 'x',
-      z: 36.085, x1: 16.69, x2: 19.19,
-      sillY: Y0 + 2.67, height: 4.00,
+      z: 36.085, x1: 16.687, x2: 19.187,
+      sillY: -0.85, height: 4.00,
       wallSide: 'front', panes: 1, grids: true, gridCols: 2, gridRows: 2,
-      note: '2\'-6" × 4\'-0" egress window inside 3\'-0" front well (sill 2\'-8" AFF)',
+      note: '2\'-6" × 4\'-0" egress window inside 3\'-0" front well (Y=-0.85..3.15, 4\'-0"..8\'-0" AFF)',
     },
     {
       id: 'win_bsmt_rec_e3',
@@ -941,9 +941,9 @@ export const FLOOR0_BASEMENT = {
       unit: 'Main',
       axis: 'x',
       z: 36.085, x1: 19.52, x2: 22.02,
-      sillY: Y0 + 2.67, height: 4.00,
+      sillY: -0.85, height: 4.00,
       wallSide: 'front', panes: 1, grids: true, gridCols: 2, gridRows: 2,
-      note: '2\'-6" × 4\'-0" egress window inside 3\'-0" front well (sill 2\'-8" AFF)',
+      note: '2\'-6" × 4\'-0" egress window inside 3\'-0" front well (Y=-0.85..3.15, 4\'-0"..8\'-0" AFF)',
     },
   ],
 
@@ -1143,17 +1143,17 @@ export const FLOOR0_BASEMENT = {
       x: 9.20, z: 22.80, y1: Y0, radius: 0.85, height: 5.00,
     },
 
-    // --- EXTERIOR WINDOW CASINGS (6" proud charcoal trim, S/N clamped <= 3.14 to clear f1_baseband) ---
-    ...extCasingZ('cas_bsmt_bed1_s', '4016 Bed 1 South Clerestory Casing', 'Suite', 0.89, 4.89, Y0 + 6.00, Y0 + 7.33, 0.125, -1, 0.24, 0.09, Y_CLG),
-    ...extCasingZ('cas_bsmt_bed2_s', '4016 Bed 2 South Clerestory Casing', 'Suite', 14.63, 18.63, Y0 + 6.00, Y0 + 7.33, 0.125, -1, 0.24, 0.09, Y_CLG),
-    ...extCasingZ('cas_bsmt_main_bath_s', '2010SG Main Bath South Clerestory Casing', 'Main', 32.25, 34.25, Y0 + 6.33, Y0 + 7.33, 0.125, -1, 0.24, 0.09, Y_CLG),
-    ...extCasingZ('cas_bsmt_suite_n', '4016 Suite Living North Clerestory Casing', 'Suite', 3.79, 7.79, Y0 + 6.00, Y0 + 7.33, 26.042, +1, 0.24, 0.09, Y_CLG),
-    ...extCasingZ('cas_bsmt_suite_bath_n', '2016SG Suite Bath North Clerestory Casing', 'Suite', 17.37, 19.37, Y0 + 6.00, Y0 + 7.33, 26.042, +1, 0.24, 0.09, Y_CLG),
-    ...extCasingZ('cas_bsmt_rec_n', '4016 Main Rec North Clerestory Casing', 'Main', 28.25, 32.25, Y0 + 6.00, Y0 + 7.33, 26.042, +1, 0.24, 0.09, Y_CLG),
-    ...extCasingX('cas_bsmt_suite_w', '6650SG Suite Rear Window Casing', 'Suite', 15.18, 21.60, Y0 + 1.50, Y0 + 6.50, 0.15, -1),
-    ...extCasingX('cas_bsmt_rec_e1', '2640 Front Well Window South Casing', 'Main', 13.85, 16.35, Y0 + 2.67, Y0 + 6.67, 36.42, +1),
-    ...extCasingX('cas_bsmt_rec_e2', '2640 Front Well Window Center Casing', 'Main', 16.69, 19.19, Y0 + 2.67, Y0 + 6.67, 36.42, +1),
-    ...extCasingX('cas_bsmt_rec_e3', '2640 Front Well Window North Casing', 'Main', 19.52, 22.02, Y0 + 2.67, Y0 + 6.67, 36.42, +1),
+    // --- EXTERIOR WINDOW CASINGS (6" proud charcoal trim, clamped <= 3.15 to align cleanly with f1_baseband) ---
+    ...extCasingZ('cas_bsmt_bed1_s', '4016 Bed 1 South Clerestory Casing', 'Suite', 0.893, 4.893, 1.15, 3.15, 0.125, -1, 0.24, 0.09, 3.15),
+    ...extCasingZ('cas_bsmt_bed2_s', '4016 Bed 2 South Clerestory Casing', 'Suite', 14.627, 18.627, 1.65, 3.15, 0.125, -1, 0.24, 0.09, 3.15),
+    ...extCasingZ('cas_bsmt_main_bath_s', '2010SG Main Bath South Clerestory Casing', 'Main', 32.247, 34.247, 1.65, 3.15, 0.125, -1, 0.24, 0.09, 3.15),
+    ...extCasingZ('cas_bsmt_suite_n', '4016 Suite Living North Clerestory Casing', 'Suite', 3.793, 7.793, 1.65, 3.15, 26.042, +1, 0.24, 0.09, 3.15),
+    ...extCasingZ('cas_bsmt_suite_bath_n', '2016SG Suite Bath North Clerestory Casing', 'Suite', 17.373, 19.373, 1.65, 3.15, 26.042, +1, 0.24, 0.09, 3.15),
+    ...extCasingZ('cas_bsmt_rec_n', '4016 Main Rec North Clerestory Casing', 'Main', 28.247, 32.247, 1.65, 3.15, 26.042, +1, 0.24, 0.09, 3.15),
+    ...extCasingX('cas_bsmt_suite_w', '6650SG Suite Rear Window Casing', 'Suite', 15.18, 21.68, -2.123, 3.15, 0.15, -1, 0.24, 0.09, 3.15),
+    ...extCasingX('cas_bsmt_rec_e1', '2640 Front Well Window South Casing', 'Main', 13.853, 16.353, -0.85, 3.15, 36.42, +1, 0.24, 0.09, 3.15),
+    ...extCasingX('cas_bsmt_rec_e2', '2640 Front Well Window Center Casing', 'Main', 16.687, 19.187, -0.85, 3.15, 36.42, +1, 0.24, 0.09, 3.15),
+    ...extCasingX('cas_bsmt_rec_e3', '2640 Front Well Window North Casing', 'Main', 19.52, 22.02, -0.85, 3.15, 36.42, +1, 0.24, 0.09, 3.15),
   ],
 
   // =========================================================================

@@ -2,6 +2,13 @@
 
 All notable changes to `e-bernoulli/4365PA` are documented here.
 
+## v1.4 — 2027-01-02
+Direct `008 WD` AutoCAD vector-calibrated rebuild of the Main House roof, rooftop, and all 27 exterior windows:
+- **Main House Roof (`src/engine/roof.js`):** Rebuilt from `p03`/`p04`/`p05` CAD vectors (`< 0.015'` accuracy) with two-level 9" eave jog (shingles, cedar soffits, 2×10 fascia, and 5" gutters jogging together at South `Z = 25.940'` and North `Z = 26.313'`), rear straight `9:12` roof (`23.403' → 26.150'`), front tall double-hip (`24.150' → 25.657' → 30.563'`) with bay-centered NE pyramidal hip (`X = 17.953'`) + stepped SE hip + true 45° valley (fake vertical cheek removed), and frameless single glass dome skylight (`2'×4'`) on the South `9:12` slope (`Z = 25.80..27.80'`).
+- **Main House Rooftop (`src/data/floor3_rooftop.js`):** Rebuilt recessed L-shaped deck, `0.833'` parapets (`26.150'`) + cap (`26.483'`), removed invented stub bulkhead and as-built omitted wet bar, replaced stairwell metal fence with a 42" shake-clad pony wall ending at `X = 11.85'`, and removed the East-side glass railing segment (keeping North/West/South glass guards).
+- **All 27 Main House Windows (`floor0_basement.js`, `floor1_main.js`, `floor2_upper.js`):** Aligned all 17 non-zero CAD vector deltas (`<= 0.72"`): raised all 10 basement windows to head `3.15'`, raised Main East `W1-E1`/`W1-E2` (`+9.1"` → `5.57..12.57'`) and North `W1-N1` (`11.52..13.52'`), shifted Upper South stairwell window `u_win_stair_s` to straddle Main/Upper (`z = 23.00..27.00'`, `Y = 11.32..16.32'`), raised Upper East `u_win_bath_e` (`18.48..22.48'`), shifted Upper West `u_win_ensuite_w` (`19.61..24.61'`), and added missing Upper Ensuite step window `u_win_ensuite_step` (`1'×3'`).
+- **Verification & Badge:** Bumped header badge to `v1.4 · 008 WD`; `tools/verify_accuracy.py` expanded to **52 dimensional checks** (`0.00"`) + **637 sanity checks** (`0 errors`).
+
 ## v1.3 — 2027-01-01
 PDF-authoritative (`008 WD`) precision alignment pass across Main House & Laneway House:
 - **Main House East:** Centered 2F bay window symmetrically on 1F front windows (`X = 17.94'`, `u_slab_bed3_bay` trimmed to `thickness: 0.16` so no wood leaks below the cedar soffit), kept the entire protruding bay box dark charcoal (soffits unchanged), upgraded front entry door `D1-ENTRY` to **42" wide (`3.50'`)** centered on `4.88'` (`CONFLICT-04`), refined front hip ridge (`zRidge = 26.75'`, `rx1..rx2 = 8.31..17.85'`).
