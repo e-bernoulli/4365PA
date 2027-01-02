@@ -2,6 +2,14 @@
 
 All notable changes to `e-bernoulli/4365PA` are documented here.
 
+## v1.3 — 2027-01-01
+PDF-authoritative (`008 WD`) precision alignment pass across Main House & Laneway House:
+- **Main House East:** Centered 2F bay window symmetrically on 1F front windows (`X = 17.94'`, `u_slab_bed3_bay` trimmed to `thickness: 0.16` so no wood leaks below the cedar soffit), kept the entire protruding bay box dark charcoal (soffits unchanged), upgraded front entry door `D1-ENTRY` to **42" wide (`3.50'`)** centered on `4.88'` (`CONFLICT-04`), refined front hip ridge (`zRidge = 26.75'`, `rx1..rx2 = 8.31..17.85'`).
+- **Main House South & Casings:** Extended `W1-S1` (`Y0+0.50..Y0+7.50`, `7.00'` tall), shifted stairwell window `u_win_stair_s` `+1.66'` East (`24.33..28.33`), added 6" proud dark charcoal casings around all basement & upper windows (all 18), kept 2F West frosted glass railing locked.
+- **Main House Rooftop (East Half) & Skylight:** Raised & enclosed East-half bulkhead walls (`y2 = 27.71'`) w/ roof cap, trimmed NE deck/parapet/glass to `z <= 24.92'`, rotated South hip `2'×4'` skylight 90° (`z = 28.50'`, `4'` along X slope).
+- **Laneway House:** Raised East gable dormer flush w/ main ridge (`yPlate = 16.78'`, `yPeak = 19.10'`, `WL-U3` `sillY = 13.42'`), replaced flat East entry canopy w/ coplanar `8.5:12` sloped extension, raised West shed dormer (`yFront = 17.08'`, ridge `19.10'`), shifted West skylight (`x = 16.25'`), raised West stair window `WL-W2` (`sillY = 5.94'`, `lwh_m_ext_w` `y2 = YU+0.25'`), confirmed dark storage door (`DL-E2`), and added 6" dark charcoal casings to all 13 LWH exterior openings.
+- **Header & QA:** Bumped header badge to `v1.3 · 008 WD`; `tools/verify_accuracy.py` expanded to **25 dimensional checks** (`0.00"`) + **638 sanity checks** (`0 errors`).
+
 ## v1.2 — 2026-12-31
 Header badge alignment, Main House lower perimeter rim band, and vertical elevation PDF audit overlays:
 - **Header Version Badge:** Updated `<span class="stage-pill">` in `index.html` and `PROJECT.stage`/`PROJECT.version` in `src/data/project.js` to `v1.2`.

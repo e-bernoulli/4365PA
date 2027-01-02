@@ -227,6 +227,20 @@ def check_dimensions(data: dict) -> tuple[list[tuple[str, float, float, float, b
     lwh_dormer_win = find_item("lwh_upper", "windows", "WL-U0")
     expect("LWH 6040 West dormer slider width (IMG_08)", span_of(lwh_dormer_win), 6.00, 1.5)
 
+    # v1.3 alignment & as-built checks
+    w1_e1 = find_item("main", "windows", "W1-E1")
+    w1_e2 = find_item("main", "windows", "W1-E2")
+    mid_1f_front = (w1_e1["x1"] + w1_e2["x2"]) * 0.5
+    bay_east = find_item("upper", "walls", "u_bay_east")
+    bay_center_x = (bay_east["x1"] + bay_east["x2"]) * 0.5
+    expect("Main 2F bay center X == 1F W1-E1/E2 mid", bay_center_x, mid_1f_front, 0.5)
+    expect("Main front entry door width (42\")", front_door["width"], 3.50, 0.5)
+    u_stair_s = find_item("upper", "windows", "u_win_stair_s")
+    expect("Main South stairwell win u_win_stair_s z1", u_stair_s["z1"], 24.33, 0.5)
+    expect("Main South stairwell win u_win_stair_s z2", u_stair_s["z2"], 28.33, 0.5)
+    wl_w2 = find_item("lwh_main", "windows", "WL-W2")
+    expect("LWH West stair window WL-W2 sillY", wl_w2["sillY"], 5.94, 0.5)
+
     return results, errors
 
 

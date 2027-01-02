@@ -124,8 +124,8 @@ export const FLOOR1_MAIN = {
       openings: [
         // Fireplace cantilever bump recess
         { id: 'op_f1_fp', a1: 6.24, a2: 11.82, y1: Y0, y2: Y1 },
-        // 1610SG Powder Room frosted tempered window (1'-6" × 1'-0", high sill 6'-0")
-        { id: 'op_f1_1610sg', a1: 18.89, a2: 20.39, y1: Y0 + 6.00, y2: Y0 + 7.00 },
+        // 1610SG Powder Room frosted tempered window (extended to sill 0'-6", head 7'-6")
+        { id: 'op_f1_1610sg', a1: 18.89, a2: 20.39, y1: Y0 + 0.50, y2: Y0 + 7.50 },
       ],
     },
     // Fireplace outer South cantilever bump (1'-9" projection: x = -1.75..0.00)
@@ -147,8 +147,8 @@ export const FLOOR1_MAIN = {
       id: 'f1_ext_se', name: 'Main SE Front Wall (Foyer Entry)', kind: 'exteriorHardie', unit: 'Main',
       axis: 'x', z1: 33.58, z2: 34.42, x1: 0.00, x2: 8.67, y1: Y_BSMT_CLG, y2: Y1,
       openings: [
-        // 3080 Solid Espresso Wood Front Entry Door (3'-0" × 8'-0")
-        { id: 'op_f1_entry', a1: 3.38, a2: 6.38, y1: Y0, y2: Y0 + 8.00 },
+        // 42" Solid Espresso Wood Front Entry Door (3'-6" × 8'-0", centered on 4.88')
+        { id: 'op_f1_entry', a1: 3.13, a2: 6.63, y1: Y0, y2: Y0 + 8.00 },
       ],
     },
     {
@@ -229,9 +229,9 @@ export const FLOOR1_MAIN = {
   doors: [
     // Front Entry Door 3080 (Espresso 6-lite stained wood, IMG_03)
     {
-      id: 'D1-ENTRY', name: 'Front Entry Door (Espresso 6-Lite)', callout: '3080', unit: 'Main',
+      id: 'D1-ENTRY', name: 'Front Entry Door (Espresso 6-Lite)', callout: '3680', unit: 'Main',
       type: 'exteriorEntry', leafMat: 'frontDoorEspresso',
-      hinge: [3.38, 33.95], width: 3.00, height: 8.00, thickness: 0.18, sillY: Y0,
+      hinge: [3.13, 33.95], width: 3.50, height: 8.00, thickness: 0.18, sillY: Y0,
       closedAngle: 0, swingDelta: Math.PI / 2,
       swingNote: 'Swings inward (-Z) into Foyer',
     },
@@ -312,12 +312,12 @@ export const FLOOR1_MAIN = {
       note: '8\'-0" × 4\'-6" triple pane (casement + picture + casement), sill 3\'-0", head 7\'-6"',
     },
 
-    // South Side — 1610SG Powder Room Frosted Tempered (1'-6" × 1'-0", high sill 6'-0")
+    // South Side — 1610SG Powder Room Frosted Tempered (extended to sill 0'-6", height 7'-0")
     {
       id: 'W1-S1', name: 'Powder Room Frosted Window', unit: 'Main', model: '1610SG',
-      wallSide: 'left', axis: 'z', x: 0.40, z1: 18.89, z2: 20.39, sillY: Y0 + 6.00, height: 1.00,
+      wallSide: 'left', axis: 'z', x: 0.40, z1: 18.89, z2: 20.39, sillY: Y0 + 0.50, height: 7.00,
       panes: 1, casement: false, tempered: true, grids: true,
-      note: '1\'-6" × 1\'-0" tempered frosted glass, high sill 6\'-0", head 7\'-0"',
+      note: '1\'-6" × 7\'-0" tempered frosted glass, sill 0\'-6", head 7\'-6"',
     },
   ],
 
@@ -421,7 +421,7 @@ export const FLOOR1_MAIN = {
       x1: -0.05, x2: 0.22, y1: Y_BSMT_CLG, y2: Y_TOP, z1: 1.94, z2: 2.20 },
 
     // --- EXTERIOR WINDOW & DOOR CASINGS (6" proud charcoal trim matching IMG_03/IMG_06) ---
-    ...extCasingX('cas_entry', 'Front Door Charcoal Casing', 3.38, 6.38, Y0, Y0 + 8.00, 34.42, +1),
+    ...extCasingX('cas_entry', 'Front Door Charcoal Casing', 3.13, 6.63, Y0, Y0 + 8.00, 34.42, +1),
     ...extCasingX('cas_5470_s', '5470 Front Window Casing', 12.27, 17.61, Y0 + 0.50, Y0 + 7.50, 36.50, +1),
     ...extCasingX('cas_5470_n', '5470 Front Window Casing', 18.27, 23.61, Y0 + 0.50, Y0 + 7.50, 36.50, +1),
     ...extCasingX('cas_8046', '8046 Kitchen Window Casing', 15.34, 23.34, Y0 + 3.00, Y0 + 7.50, 0.00, -1),
@@ -430,7 +430,7 @@ export const FLOOR1_MAIN = {
     ...extCasingZ('cas_2040_w', '2040 Window Casing', 26.17, 28.17, Y0 + 3.50, Y0 + 7.50, 26.17, +1),
     ...extCasingZ('cas_2040_e', '2040 Window Casing', 33.17, 35.17, Y0 + 3.50, Y0 + 7.50, 26.17, +1),
     ...extCasingZ('cas_1046', '1046 Bump Window Casing', 0.93, 1.93, Y0 + 3.00, Y0 + 7.50, 13.51, -1),
-    ...extCasingZ('cas_1610', '1610SG Powder Window Casing', 18.89, 20.39, Y0 + 6.00, Y0 + 7.00, 0.00, -1),
+    ...extCasingZ('cas_1610', '1610SG Powder Window Casing', 18.89, 20.39, Y0 + 0.50, Y0 + 7.50, 0.00, -1),
 
     // --- SE FRONT COVERED PORCH: Cast concrete flanking planter piers beside front steps (IMG_03) ---
     // (Twin shake pilasters, arched eyebrow canopy & cedar soffit are owned by src/engine/roof.js)
@@ -547,13 +547,13 @@ export const FLOOR1_MAIN = {
 
     // --- POWDER ROOM (Warm greige wall tile + vanity + toilet, IMG_42) ---
     { id: 'f1_pwd_tile_s1', kind: 'boxTrim', label: 'Powder Room Tile Wall (South Lower)', unit: 'Main', material: 'masterBathWall', noEdge: true, shadow: false,
-      x1: 0.83, x2: 0.89, y1: Y0, y2: Y0 + 6.00, z1: 15.61, z2: 20.98 },
+      x1: 0.83, x2: 0.89, y1: Y0, y2: Y0 + 0.50, z1: 15.61, z2: 20.98 },
     { id: 'f1_pwd_tile_s2', kind: 'boxTrim', label: 'Powder Room Tile Wall (South Upper)', unit: 'Main', material: 'masterBathWall', noEdge: true, shadow: false,
-      x1: 0.83, x2: 0.89, y1: Y0 + 7.00, y2: Y1, z1: 15.61, z2: 20.98 },
+      x1: 0.83, x2: 0.89, y1: Y0 + 7.50, y2: Y1, z1: 15.61, z2: 20.98 },
     { id: 'f1_pwd_tile_s3', kind: 'boxTrim', label: 'Powder Room Tile Wall (South West of 1610SG)', unit: 'Main', material: 'masterBathWall', noEdge: true, shadow: false,
-      x1: 0.83, x2: 0.89, y1: Y0 + 6.00, y2: Y0 + 7.00, z1: 15.61, z2: 18.89 },
+      x1: 0.83, x2: 0.89, y1: Y0 + 0.50, y2: Y0 + 7.50, z1: 15.61, z2: 18.89 },
     { id: 'f1_pwd_tile_s4', kind: 'boxTrim', label: 'Powder Room Tile Wall (South East of 1610SG)', unit: 'Main', material: 'masterBathWall', noEdge: true, shadow: false,
-      x1: 0.83, x2: 0.89, y1: Y0 + 6.00, y2: Y0 + 7.00, z1: 20.39, z2: 20.98 },
+      x1: 0.83, x2: 0.89, y1: Y0 + 0.50, y2: Y0 + 7.50, z1: 20.39, z2: 20.98 },
     { id: 'f1_pwd_tile_w', kind: 'boxTrim', label: 'Powder Room Tile Wall (West)', unit: 'Main', material: 'masterBathWall', noEdge: true, shadow: false,
       x1: 0.83, x2: 6.00, y1: Y0, y2: Y1, z1: 15.61, z2: 15.67 },
     { id: 'f1_pwd_tile_e', kind: 'boxTrim', label: 'Powder Room Tile Wall (East)', unit: 'Main', material: 'masterBathWall', noEdge: true, shadow: false,
