@@ -236,10 +236,63 @@ def check_dimensions(data: dict) -> tuple[list[tuple[str, float, float, float, b
     expect("Main 2F bay center X == 1F W1-E1/E2 mid", bay_center_x, mid_1f_front, 0.5)
     expect("Main front entry door width (42\")", front_door["width"], 3.50, 0.5)
     u_stair_s = find_item("upper", "windows", "u_win_stair_s")
-    expect("Main South stairwell win u_win_stair_s z1", u_stair_s["z1"], 24.33, 0.5)
-    expect("Main South stairwell win u_win_stair_s z2", u_stair_s["z2"], 28.33, 0.5)
+    expect("Main South stairwell win u_win_stair_s z1", u_stair_s["z1"], 23.00, 0.5)
+    expect("Main South stairwell win u_win_stair_s z2", u_stair_s["z2"], 27.00, 0.5)
+    expect("Main South stairwell win u_win_stair_s sillY", u_stair_s["sillY"], 11.32, 0.5)
+    expect("Main 1F Living W1-E1 sillY", w1_e1["sillY"], 5.57, 0.2)
+    u_bath_e = find_item("upper", "windows", "u_win_bath_e")
+    expect("Main 2F Front Bath u_win_bath_e sillY", u_bath_e["sillY"], 18.48, 0.2)
+    u_ens_w = find_item("upper", "windows", "u_win_ensuite_w")
+    expect("Main 2F Ensuite u_win_ensuite_w x1", u_ens_w["x1"], 19.61, 0.2)
+    u_ens_step = find_item("upper", "windows", "u_win_ensuite_step")
+    expect("Main 2F Ensuite step u_win_ensuite_step sillY", u_ens_step["sillY"], 18.48, 0.2)
+    bsmt_bed1_s = find_item("basement", "windows", "win_bsmt_bed1_s")
+    expect("Main Bsmt Bed 1 win_bsmt_bed1_s headY", bsmt_bed1_s["sillY"] + bsmt_bed1_s["height"], 3.15, 0.2)
     wl_w2 = find_item("lwh_main", "windows", "WL-W2")
     expect("LWH West stair window WL-W2 sillY", wl_w2["sillY"], 5.94, 0.5)
+
+    # Phase 2 Main House Roof & Rooftop assertions (source/MAIN_ROOF_SPEC.json)
+    spec = json.loads((ROOT / "source" / "MAIN_ROOF_SPEC.json").read_text(encoding="utf-8"))
+    vd = spec["verticalDatums"]
+    fhr = spec["frontTallSteppedHipRoof"]
+    sky = spec["skylight2x4"]
+    roof_src = (ROOT / "src" / "engine" / "roof.js").read_text(encoding="utf-8")
+
+    def roof_const(var_name: str) -> float:
+        m = re.search(rf"(?:\bconst\s+|,\s*){var_name}\s*=\s*(-?\d+(?:\.\d+)?)\s*[,;]", roof_src)
+        if not m:
+            raise KeyError(f"Missing const {var_name} in src/engine/roof.js")
+        return float(m.group(1))
+
+    expect("Main Roof rear eave Y (9:12 straight)", roof_const("yEaveRear"), vd["rearEaveShingleEdgeY"], 0.2)
+    expect("Main Roof front eave Y (tall hip)", roof_const("yEaveFront"), vd["frontEaveShingleEdgeY"], 0.2)
+    expect("Main Roof rear soffit/fascia bot Y", roof_const("sofBotRear"), vd["rearEaveFasciaSoffitBottomY"], 0.2)
+    expect("Main Roof front soffit/fascia bot Y", roof_const("sofBotFront"), vd["frontEaveFasciaSoffitBottomY"], 0.2)
+    expect("Main Roof South eave jog Z", roof_const("zJogS"), vd["southEaveJogZ"], 0.2)
+    expect("Main Roof North eave jog Z", roof_const("zJogN"), vd["northEaveJogZ"], 0.2)
+    expect("Main Roof front 6:12 skirt break Y", roof_const("yBreak"), vd["frontSkirtBreakY"], 0.2)
+    expect("Main Roof peak Y (roof.js exact)", roof_const("yPeak"), vd["roofPeak"], 0.2)
+    expect("Main Roof NE hip peak Z", roof_const("zRidgeNE"), fhr["neBumpSection"]["ridgeZ"], 0.2)
+    expect("Main Roof NE hip peak X (bay center)", roof_const("rxNE"), fhr["neBumpSection"]["centerX"], 0.2)
+    expect("Main Roof SE ridge Z", roof_const("zRidgeSE"), fhr["seFrontSection"]["ridgeZ"], 0.2)
+    expect("Main Roof SE hip apex X", roof_const("rxSE"), fhr["seFrontSection"]["ridgeX"][0], 0.2)
+    expect("Main Roof valley break X (45-deg)", roof_const("bxStepE"), fhr["stepBreakX"], 0.2)
+    expect("Main Roof West rear step X", roof_const("xStepW"), spec["outerEavePolygon_shingleEdge_XZ"][1]["x"], 0.2)
+    expect("Main Roof East front step X", roof_const("xStepE"), fhr["stepX"], 0.2)
+    m_sky_z = re.search(r"skyGrp\.position\.set\(\s*skyX\s*,\s*skyY\s*\+\s*0\.02\s*,\s*([0-9.]+)\s*\)", roof_src)
+    m_sky_d = re.search(r"domeGeo\.scale\(\s*([0-9.]+)\s*\*\s*0\.5\s*,\s*[0-9.]+\s*,\s*([0-9.]+)\s*\*\s*0\.5\s*\)", roof_src)
+    if not (m_sky_z and m_sky_d):
+        raise KeyError("Missing frameless dome skylight in buildMainRoof")
+    expect("Main Roof skylight center Z", float(m_sky_z.group(1)), sky["zCenter"], 0.2)
+    expect("Main Roof skylight center Y", roof_const("skyY"), sky["yCenter"], 0.2)
+    expect("Main Roof skylight width Z", float(m_sky_d.group(2)), sky["widthAlongZ_ft"], 0.2)
+
+    par_south = find_item("rooftop", "walls", "r_par_south")
+    cap_south = find_item("rooftop", "builtIns", "r_cap_south")
+    glass_rail = find_item("rooftop", "railings", "r_rail_frameless")
+    expect("Rooftop parapet wall top Y", par_south["y2"], vd["rearParapetShingleTopY"], 0.2)
+    expect("Rooftop parapet cap top Y", cap_south["y2"], vd["rearParapetCapTopY"], 0.2)
+    expect("Rooftop glass guard top Y (42\")", glass_rail["y"] + glass_rail["height"], vd["sectionAARailTopY"], 0.2)
 
     return results, errors
 

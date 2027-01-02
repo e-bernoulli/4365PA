@@ -126,6 +126,8 @@ export const FLOOR1_MAIN = {
         { id: 'op_f1_fp', a1: 6.24, a2: 11.82, y1: Y0, y2: Y1 },
         // 1610SG Powder Room frosted tempered window (extended to sill 0'-6", head 7'-6")
         { id: 'op_f1_1610sg', a1: 18.89, a2: 20.39, y1: Y0 + 0.50, y2: Y0 + 7.50 },
+        // 4050SG Mid-landing Stairwell window lower half (straddles Main & Upper floors, Y=11.32..16.32)
+        { id: 'op_f1_stair_s', a1: 23.00, a2: 27.00, y1: 11.32, y2: Y_TOP },
       ],
     },
     // Fireplace outer South cantilever bump (1'-9" projection: x = -1.75..0.00)
@@ -159,9 +161,9 @@ export const FLOOR1_MAIN = {
       id: 'f1_ext_ne', name: 'Main NE Front Wall (Living Room)', kind: 'exteriorHardie', unit: 'Main',
       axis: 'x', z1: 35.67, z2: 36.50, x1: 7.88, x2: 26.17, y1: Y_BSMT_CLG, y2: Y1,
       openings: [
-        // 2× 5470 Front Living Windows (5'-4" × 7'-0", sill 0'-6", head 7'-6", 8" mullion)
-        { id: 'op_f1_5470_s', a1: 12.27, a2: 17.61, y1: Y0 + 0.50, y2: Y0 + 7.50 },
-        { id: 'op_f1_5470_n', a1: 18.27, a2: 23.61, y1: Y0 + 0.50, y2: Y0 + 7.50 },
+        // 2× 5470 Front Living Windows (5'-4" × 7'-0", Y=5.57..12.57, 1'-3"..8'-3" AFF, 8" mullion)
+        { id: 'op_f1_5470_s', a1: 12.273, a2: 17.607, y1: 5.57, y2: 12.57 },
+        { id: 'op_f1_5470_n', a1: 18.273, a2: 23.607, y1: 5.57, y2: 12.57 },
       ],
     },
 
@@ -170,8 +172,8 @@ export const FLOOR1_MAIN = {
       id: 'f1_ext_north', name: 'Main North Exterior Wall (HZ5 Shake)', kind: 'exteriorHardie', unit: 'Main',
       axis: 'z', x1: 25.34, x2: 26.17, z1: 0.00, z2: 36.50, y1: Y_BSMT_CLG, y2: Y_TOP,
       openings: [
-        // 5020 TO CLNG Dining Clerestory (5'-0" × 2'-0", sill 7'-0", head 9'-0")
-        { id: 'op_f1_5020', a1: 19.22, a2: 24.22, y1: Y0 + 7.00, y2: Y0 + 9.00 },
+        // 5020 TO CLNG Dining Clerestory (5'-0" × 2'-0", Y=11.52..13.52)
+        { id: 'op_f1_5020', a1: 19.22, a2: 24.22, y1: 11.52, y2: 13.52 },
         // 2× 2040 Living Side Windows (2'-0" × 4'-0", sill 3'-6", head 7'-6")
         { id: 'op_f1_2040_w', a1: 26.17, a2: 28.17, y1: Y0 + 3.50, y2: Y0 + 7.50 },
         { id: 'op_f1_2040_e', a1: 33.17, a2: 35.17, y1: Y0 + 3.50, y2: Y0 + 7.50 },
@@ -262,26 +264,26 @@ export const FLOOR1_MAIN = {
 
   // 4. WINDOWS (Dual-tone charcoal ext / white int w/ divided-lite grids: grids: true on ALL Main windows!)
   windows: [
-    // East Front — 2× 5470 (Living Room, 5'-4" × 7'-0", sill 0'-6", head 7'-6", 2×3 grids IMG_03)
+    // East Front — 2× 5470 (Living Room, 5'-4" × 7'-0", Y=5.57..12.57, 1'-3"..8'-3" AFF, 2×3 grids IMG_03)
     {
       id: 'W1-E1', name: 'Living Room Front Window (South)', unit: 'Main', model: '5470',
-      wallSide: 'front', axis: 'x', z: 36.12, x1: 12.27, x2: 17.61, sillY: Y0 + 0.50, height: 7.00,
+      wallSide: 'front', axis: 'x', z: 36.12, x1: 12.273, x2: 17.607, sillY: 5.57, height: 7.00,
       panes: 2, casement: true, grids: true, gridCols: 2, gridRows: 3,
-      note: '5\'-4" × 7\'-0" dual-tone divided-lite, sill 0\'-6", head 7\'-6"',
+      note: '5\'-4" × 7\'-0" dual-tone divided-lite, Y=5.57..12.57 (1\'-3"..8\'-3" AFF)',
     },
     {
       id: 'W1-E2', name: 'Living Room Front Window (North)', unit: 'Main', model: '5470',
-      wallSide: 'front', axis: 'x', z: 36.12, x1: 18.27, x2: 23.61, sillY: Y0 + 0.50, height: 7.00,
+      wallSide: 'front', axis: 'x', z: 36.12, x1: 18.273, x2: 23.607, sillY: 5.57, height: 7.00,
       panes: 2, casement: true, grids: true, gridCols: 2, gridRows: 3,
-      note: '5\'-4" × 7\'-0" dual-tone divided-lite, 8" mullion, sill 0\'-6", head 7\'-6"',
+      note: '5\'-4" × 7\'-0" dual-tone divided-lite, 8" mullion, Y=5.57..12.57 (1\'-3"..8\'-3" AFF)',
     },
 
     // North Side (HZ5 wall) — 5020 TO CLNG + 2× 2040
     {
       id: 'W1-N1', name: 'Dining Clerestory Window', unit: 'Main', model: '5020 TO CLNG',
-      wallSide: 'right', axis: 'z', x: 25.75, z1: 19.22, z2: 24.22, sillY: Y0 + 7.00, height: 2.00,
+      wallSide: 'right', axis: 'z', x: 25.75, z1: 19.22, z2: 24.22, sillY: 11.52, height: 2.00,
       panes: 2, casement: false, grids: true, gridCols: 2, gridRows: 1,
-      note: '5\'-0" × 2\'-0" clerestory, sill 7\'-0" to ceiling 9\'-0"',
+      note: '5\'-0" × 2\'-0" clerestory, Y=11.52..13.52',
     },
     {
       id: 'W1-N2', name: 'Living North Window (West)', unit: 'Main', model: '2040',
@@ -371,10 +373,18 @@ export const FLOOR1_MAIN = {
       x1: -0.06, x2: 8.70, y1: Y1, y2: Y_TOP, z1: 33.58, z2: 34.48 },
     { id: 'f1_band_ne', kind: 'boxTrim', label: 'NE Rim Joist Belly Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
       x1: 7.82, x2: 26.22, y1: Y1, y2: Y_TOP, z1: 35.67, z2: 36.56 },
-    { id: 'f1_band_south', kind: 'boxTrim', label: 'South Side Rim Joist Belly Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
-      x1: -0.08, x2: 0.04, y1: Y1, y2: Y_TOP, z1: 1.94, z2: 34.48 },
-    { id: 'f1_band_north', kind: 'boxTrim', label: 'North Side Rim Joist Belly Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
-      x1: 26.13, x2: 26.25, y1: Y1, y2: Y_TOP, z1: -0.06, z2: 36.56 },
+    // Split South belly band around mid-landing stairwell window u_win_stair_s (z=23.00..27.00)
+    { id: 'f1_band_south_w', kind: 'boxTrim', label: 'South Side Rim Joist Belly Band (West of Stair Window)', unit: 'Main', material: 'charcoalTrim',
+      x1: -0.08, x2: 0.04, y1: Y1, y2: Y_TOP, z1: 1.94, z2: 23.00 },
+    { id: 'f1_band_south_e', kind: 'boxTrim', label: 'South Side Rim Joist Belly Band (East of Stair Window)', unit: 'Main', material: 'charcoalTrim',
+      x1: -0.08, x2: 0.04, y1: Y1, y2: Y_TOP, z1: 27.00, z2: 34.48 },
+    // Notch North belly band around raised W1-N1 clerestory (z=19.22..24.22, headY=13.52)
+    { id: 'f1_band_north_w', kind: 'boxTrim', label: 'North Side Rim Joist Belly Band (West of 5020)', unit: 'Main', material: 'charcoalTrim',
+      x1: 26.13, x2: 26.25, y1: Y1, y2: Y_TOP, z1: -0.06, z2: 19.22 },
+    { id: 'f1_band_north_over', kind: 'boxTrim', label: 'North Side Rim Joist Belly Band (Above 5020)', unit: 'Main', material: 'charcoalTrim',
+      x1: 26.13, x2: 26.25, y1: 13.52, y2: Y_TOP, z1: 19.22, z2: 24.22 },
+    { id: 'f1_band_north_e', kind: 'boxTrim', label: 'North Side Rim Joist Belly Band (East of 5020)', unit: 'Main', material: 'charcoalTrim',
+      x1: 26.13, x2: 26.25, y1: Y1, y2: Y_TOP, z1: 24.22, z2: 36.56 },
 
     // --- EXTERIOR BASEMENT↔MAIN PERIMETER BAND (Charcoal rim-joist band: front, rear & BOTH SIDES) ---
     { id: 'f1_baseband_nw', kind: 'boxTrim', label: 'NW Basement-Main Base Band (Charcoal)', unit: 'Main', material: 'charcoalTrim',
@@ -422,11 +432,11 @@ export const FLOOR1_MAIN = {
 
     // --- EXTERIOR WINDOW & DOOR CASINGS (6" proud charcoal trim matching IMG_03/IMG_06) ---
     ...extCasingX('cas_entry', 'Front Door Charcoal Casing', 3.13, 6.63, Y0, Y0 + 8.00, 34.42, +1),
-    ...extCasingX('cas_5470_s', '5470 Front Window Casing', 12.27, 17.61, Y0 + 0.50, Y0 + 7.50, 36.50, +1),
-    ...extCasingX('cas_5470_n', '5470 Front Window Casing', 18.27, 23.61, Y0 + 0.50, Y0 + 7.50, 36.50, +1),
+    ...extCasingX('cas_5470_s', '5470 Front Window Casing', 12.273, 17.607, 5.57, 12.57, 36.50, +1),
+    ...extCasingX('cas_5470_n', '5470 Front Window Casing', 18.273, 23.607, 5.57, 12.57, 36.50, +1),
     ...extCasingX('cas_8046', '8046 Kitchen Window Casing', 15.34, 23.34, Y0 + 3.00, Y0 + 7.50, 0.00, -1),
     ...extCasingX('cas_patio', '4×2976SG Patio Door Casing', 1.50, 12.50, Y0, Y0 + 7.50, 2.00, -1),
-    ...extCasingZ('cas_5020', '5020 Clerestory Casing', 19.22, 24.22, Y0 + 7.00, Y0 + 9.00, 26.17, +1),
+    ...extCasingZ('cas_5020', '5020 Clerestory Casing', 19.22, 24.22, 11.52, 13.52, 26.17, +1),
     ...extCasingZ('cas_2040_w', '2040 Window Casing', 26.17, 28.17, Y0 + 3.50, Y0 + 7.50, 26.17, +1),
     ...extCasingZ('cas_2040_e', '2040 Window Casing', 33.17, 35.17, Y0 + 3.50, Y0 + 7.50, 26.17, +1),
     ...extCasingZ('cas_1046', '1046 Bump Window Casing', 0.93, 1.93, Y0 + 3.00, Y0 + 7.50, 13.51, -1),
